@@ -1,0 +1,164 @@
+[
+  {
+    "id": "getting-started",
+    "title": "Getting started",
+    "intro": "What Face Cutout Studio does, who it is for and how the free trial works.",
+    "linkUrl": "/services/",
+    "linkLabel": "See all services",
+    "items": [
+      {
+        "q": "What is Face Cutout Studio?",
+        "a": "Face Cutout Studio is a design studio that turns customer photos into print-ready files for personalized party products: face on a stick cutouts, sticker and confetti sheets, temporary tattoos, cup and banner files, and Etsy or Shopify listing images. We work behind the scenes for sellers and print shops."
+      },
+      {
+        "q": "Who is this service for?",
+        "a": "Etsy sellers, Shopify stores, print shops and party brands that sell personalized products and get more photo orders than they can design in-house. You keep the customer and the printing; we prepare the files."
+      },
+      {
+        "q": "How does the free trial work?",
+        "a": "Send 3 real customer photos with the product and size you need. We return 3 finished, print-ready files for free, with no card needed. If you like them, continue pay as you go or choose a monthly plan."
+      },
+      {
+        "q": "Do I need to create an account?",
+        "a": "No. You can start by email or by sharing a Google Drive or Dropbox folder. Monthly plan clients get a shared order folder that we check every evening, US time."
+      },
+      {
+        "q": "Which products can you design files for?",
+        "a": "Face on a stick and big head cutouts, face stickers and confetti, temporary face tattoos, cups and shot glasses, banners, hats, bandanas, DTF transfers, and listing images for Etsy and Shopify. See [all services](/services/) for details."
+      }
+    ]
+  },
+  {
+    "id": "ordering",
+    "title": "Ordering and turnaround",
+    "intro": "How to send an order, when files are ready and how changes work.",
+    "linkUrl": "/#how",
+    "linkLabel": "How an order works",
+    "items": [
+      {
+        "q": "How do I place an order?",
+        "a": "Send the customer photo, the product, the print size, any names or dates, and the printer or cutting machine you use. For one order, email is fine. For many orders, use a shared folder with an order sheet listing each item."
+      },
+      {
+        "q": "What time will my files be ready?",
+        "a": "Standard turnaround is 12 to 24 hours. Our studio works during US night hours, so orders received by 9 PM Eastern are usually ready by 7 AM Eastern the next morning."
+      },
+      {
+        "q": "Can I get a rush order?",
+        "a": "Rush orders are included in the [Growth plan](/pricing/). On pay as you go, mark the order as urgent and we will confirm whether it can be ready sooner before we start."
+      },
+      {
+        "q": "Can I send a whole batch of orders at once?",
+        "a": "Yes. Put the photos in a Google Drive or Dropbox folder with an order sheet listing names, sizes and products. We work through the batch overnight and return the finished files to the same folder, named by your order numbers."
+      },
+      {
+        "q": "What if a file needs changes?",
+        "a": "Every file includes 2 free revisions. Reply with what to change, such as the crop, the border, a name or the size, and the revised file comes back with the next batch."
+      }
+    ]
+  },
+  {
+    "id": "photos",
+    "title": "Customer photos",
+    "intro": "Which photos work, and what we can fix when they are not perfect.",
+    "linkUrl": "/#photos",
+    "linkLabel": "Photo guide",
+    "items": [
+      {
+        "q": "What makes a good photo for a face cutout?",
+        "a": "A clear, front-facing photo with good light and nothing covering the face. Ask your customer for the original photo from their phone, not a screenshot or a picture saved from social media, because those are compressed and print soft."
+      },
+      {
+        "q": "Can you use old, blurry or low-resolution photos?",
+        "a": "Often, yes. We clean and upscale slightly blurry or small photos so they print well. If a photo is too poor to print at the size ordered, we tell you before we design it, so you can ask the customer for a better one."
+      },
+      {
+        "q": "Can you cut faces out of group photos?",
+        "a": "Yes. We can take one face or several faces from a group photo and turn each one into its own cutout, sticker or tattoo, sized to match."
+      },
+      {
+        "q": "Can you combine faces from different photos?",
+        "a": "Yes. Faces from separate photos can be placed together on one sheet, cup or banner. We match their size and adjust color and brightness so they look like they belong together."
+      },
+      {
+        "q": "Do you design pet faces too?",
+        "a": "Yes. Dogs, cats and other pets are cut out the same way as people, with fur edges cleaned so they print without a halo."
+      }
+    ]
+  },
+  {
+    "id": "files",
+    "title": "Files and printing",
+    "intro": "Formats, sizes and the printers and machines our files work with.",
+    "linkUrl": "/file-specs/",
+    "linkLabel": "Full file specs",
+    "items": [
+      {
+        "q": "Which file formats do I get?",
+        "a": "Face cutouts come as a 300 DPI transparent PNG, a PDF with the cut line and an SVG cut path. Tattoo files are mirrored when your paper needs it. Listing images come as JPG or PNG at the size each platform recommends."
+      },
+      {
+        "q": "Which cutting machines do the files work with?",
+        "a": "The SVG cut path and the PDF cut line work with Cricut Print Then Cut, Silhouette Studio and most die-cut machines. Tell us your machine and we set up the file for it."
+      },
+      {
+        "q": "Can you use my own print template?",
+        "a": "Yes. Send your cup, banner or sticker template as a PSD, AI, PDF or Canva link, and we place every design on it at the exact size, resolution and bleed your printer expects."
+      },
+      {
+        "q": "What resolution and print size are the files?",
+        "a": "Every file is set to the final print size at 300 DPI, with bleed and a safe area where they are needed. The [file specs page](/file-specs/) lists exact sizes for each product."
+      }
+    ]
+  },
+  {
+    "id": "pricing",
+    "title": "Pricing and payment",
+    "intro": "Prices, plans and what happens if something is not right.",
+    "linkUrl": "/pricing/",
+    "linkLabel": "See full pricing",
+    "items": [
+      {
+        "q": "How much does the service cost?",
+        "a": "Pay as you go starts at {print} per print file and {face} per face cutout. Monthly plans cost {starter} for up to {starterFiles} files or {growth} for up to {growthFiles} files. See [pricing](/pricing/) for every service."
+      },
+      {
+        "q": "Is there a minimum order?",
+        "a": "No. On pay as you go you can order a single file. Monthly plans make sense once you send files most days."
+      },
+      {
+        "q": "Can I pause or cancel a monthly plan?",
+        "a": "Yes. There is no contract, so you can pause or cancel at any time and restart when your busy season returns."
+      },
+      {
+        "q": "What if I am not happy with a file?",
+        "a": "Tell us what is wrong and we fix it with your 2 free revisions. If we still cannot get a file right, you do not pay for that file."
+      }
+    ]
+  },
+  {
+    "id": "privacy",
+    "title": "Privacy and white label",
+    "intro": "How customer photos are handled and how we stay invisible to your customers.",
+    "linkUrl": "/white-label-design-for-print-shops/",
+    "linkLabel": "White label design",
+    "items": [
+      {
+        "q": "What happens to my customers' photos?",
+        "a": "Customer photos are used only to make your files. They are never shared or posted, and they are deleted after delivery."
+      },
+      {
+        "q": "Will my customers know I use a design service?",
+        "a": "No. We never contact your customers, and files carry no watermark, credit or studio name. You deliver everything under your own shop name."
+      },
+      {
+        "q": "Do you sign an NDA?",
+        "a": "Yes, on request. Many print shops ask for one before sending their first batch, and we are happy to sign yours or provide ours."
+      },
+      {
+        "q": "Where is Face Cutout Studio based?",
+        "a": "Our studio is in Dhaka, Bangladesh, and works during US night hours so files are ready by the US morning. We work with sellers in the United States, Canada, the United Kingdom and Australia, and all communication is in English."
+      }
+    ]
+  }
+]

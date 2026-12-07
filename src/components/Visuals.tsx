@@ -1,3 +1,4 @@
+import { fill } from "@/lib/content";
 /* Brand-style SVG illustrations for inner-page heroes. All inline, no network. */
 
 const PINK = "#D81B63";
@@ -102,9 +103,9 @@ export function VisualCup() {
 
 export function VisualTags() {
   const tags: [string, string, number][] = [
-    ["$3", "per face", -6],
-    ["$6", "per sheet", 4],
-    ["$39", "per listing", -3],
+    [fill("{face}"), "per face", -6],
+    [fill("{sticker}"), "per sheet", 4],
+    [fill("{etsySet}"), "per listing", -3],
   ];
   return (
     <svg viewBox="0 0 520 440" role="img" aria-label="Three price tags hanging from a dashed cut line">

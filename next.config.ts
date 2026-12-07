@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   // Keep the same URL shape as the old WordPress site (/pricing/ not /pricing)
   trailingSlash: true,
   poweredByHeader: false,
+  experimental: {
+    // Blog cover images (up to 3 MB) are sent to a server action.
+    serverActions: { bodySizeLimit: "4mb" },
+  },
   async redirects() {
     return [
       // Page removed in October 2026; keep the old link working

@@ -332,3 +332,43 @@ table.data caption a,table.data td a,table.data th a{color:var(--pink-deep);font
   .mega-col li a{padding:9px 12px}
   .site-header.open .nav-links{max-height:calc(100vh - var(--hdr));overflow-y:auto}
 }
+
+/* ===== Blog ===== */
+.post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.post-card img{width:calc(100% + 52px);margin:-26px -26px 6px;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r) var(--r) 0 0;max-width:none}
+.post-card h2,.post-card h3{font-size:22px}
+.post-cover{width:100%;border-radius:var(--r);margin:8px 0}
+.post-body{display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.7}
+.post-body>*{margin:0}
+.post-body h2{font-size:28px;margin-top:22px}
+.post-body h3{font-size:21px;margin-top:12px}
+.post-body ul,.post-body ol{padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.post-body a{color:var(--pink-deep);font-weight:600}
+.post-body blockquote{border-left:4px solid var(--sun);background:var(--white);padding:16px 20px;border-radius:0 14px 14px 0}
+.post-body blockquote p{margin:0}
+.post-body table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15.5px;display:block;overflow-x:auto}
+.post-body th,.post-body td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left}
+.post-body th{background:var(--pink-tint);color:var(--ink)}
+.post-body img{max-width:100%;border-radius:14px}
+.post-body code{background:var(--pink-tint);padding:1px 6px;border-radius:6px;font-size:.92em}
+
+/* ===== Free trial form ===== */
+.free-form .fld>span{font-size:13.5px;font-weight:600;color:var(--ink)}
+.free-form .fld input,.free-form .fld select,.free-form .fld textarea{width:100%;min-width:0;font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.free-form .fld input:focus,.free-form .fld select:focus,.free-form .fld textarea:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
+.free-form .f-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.free-form .fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.free-form.f,.contact-card .f{display:flex;flex-direction:column;gap:14px}
+.free-form .drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;background:var(--paper);cursor:pointer;color:var(--muted);font-size:14.5px}
+.free-form .drop:hover,.free-form .drop.on{border-color:var(--pink);background:var(--pink-tint)}
+.free-form .drop input{display:none}
+.free-form .files{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.free-form .files li{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;background:var(--paper);border-radius:10px;padding:8px 12px}
+.free-form .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;width:90px;flex-shrink:0}
+.free-form .bar i{display:block;height:100%;background:var(--pink)}
+.free-form .je-add{background:none;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--pink-deep)}
+.free-form .msg,.contact-card .msg{padding:12px 14px;border-radius:12px;font-size:14.5px;margin:0}
+.free-form .msg.err{background:#FCEEEE;color:#9B1C1C}
+.contact-card .msg.ok{background:#E3F6EA;color:#17663A}
+.free-form button[disabled]{opacity:.55;cursor:not-allowed}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

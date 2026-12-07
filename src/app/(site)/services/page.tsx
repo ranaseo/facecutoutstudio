@@ -5,12 +5,13 @@ import { VisualHub } from "@/components/Visuals";
 import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { CutLine, DataTable, FaqList, JsonLd, SectionHead } from "@/components/ui";
 import { SERVICES } from "@/lib/home";
+import { fill } from "@/lib/content";
 import { SITE, abs, breadcrumbLd, faqLd, graph, webPageLd } from "@/lib/site";
 
 const PATH = "/services/";
 const TITLE = "Face Cutout & Print Design Services";
-const DESC =
-  "Face cutouts, print-ready files, sticker and tattoo sheets, white label design and Etsy or Shopify listing images. From $2 per file, 12–24h turnaround.";
+const DESC = fill(
+  "Face cutouts, print-ready files, sticker and tattoo sheets, white label design and Etsy or Shopify listing images. From {print} per file, 12–24h turnaround.");
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,13 +21,13 @@ export const metadata: Metadata = {
 };
 
 const WHICH: [string, string, string, string][] = [
-  ["Face on a stick, big head cutouts", "Face cutout design", "/#how", "From $3 per face"],
-  ["Cups, banners, hats, DTF transfers", "Print-ready files", "/print-ready-files-for-etsy-sellers/", "From $2 per file"],
-  ["Face stickers, face confetti", "Sticker & confetti design", "/custom-face-sticker-design/", "From $6 per sheet"],
-  ["Temporary face tattoos", "Face tattoo design", "/custom-face-tattoo-design/", "From $5 per sheet"],
-  ["Many orders every day", "White label design", "/white-label-design-for-print-shops/", "From $249 per month"],
-  ["Products on Etsy", "Etsy listing images", "/etsy-listing-image-design/", "$39 per listing"],
-  ["Products on your own Shopify store", "Shopify product images", "/shopify-product-image-design/", "$9 per image"],
+  ["Face on a stick, big head cutouts", "Face cutout design", "/#how", fill("From {face} per face")],
+  ["Cups, banners, hats, DTF transfers", "Print-ready files", "/print-ready-files-for-etsy-sellers/", fill("From {print} per file")],
+  ["Face stickers, face confetti", "Sticker & confetti design", "/custom-face-sticker-design/", fill("From {sticker} per sheet")],
+  ["Temporary face tattoos", "Face tattoo design", "/custom-face-tattoo-design/", fill("From {tattoo} per sheet")],
+  ["Many orders every day", "White label design", "/white-label-design-for-print-shops/", fill("From {starter} per month")],
+  ["Products on Etsy", "Etsy listing images", "/etsy-listing-image-design/", fill("{etsySet} per listing")],
+  ["Products on your own Shopify store", "Shopify product images", "/shopify-product-image-design/", fill("{shopify} per image")],
 ];
 
 const FAQ = [
@@ -64,7 +65,7 @@ export default function ServicesPage() {
             Design services for <span className="hl">personalized party product sellers</span>
           </>
         }
-        answer="Face Cutout Studio offers seven design services for Etsy sellers, Shopify stores and print shops: face cutouts, print-ready files, sticker and confetti sheets, temporary tattoo sheets, white label design, Etsy listing images and Shopify product images. Print files are ready in 12–24 hours, from $2 per file."
+        answer={fill("Face Cutout Studio offers seven design services for Etsy sellers, Shopify stores and print shops: face cutouts, print-ready files, sticker and confetti sheets, temporary tattoo sheets, white label design, Etsy listing images and Shopify product images. Print files are ready in 12–24 hours, from {print} per file.")}
         secondary={{ label: "See pricing", href: "/pricing/" }}
         chips={[
           ["7", "services"],
@@ -105,7 +106,7 @@ export default function ServicesPage() {
                   <strong>3 free</strong>to test us
                 </div>
               </div>
-              <span className="from">From $3 per cutout</span>
+              <span className="from">{fill("From {face} per cutout")}</span>
               <span className="go">How it works →</span>
             </Link>
             {SERVICES.map((s) => (

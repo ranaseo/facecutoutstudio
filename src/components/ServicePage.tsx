@@ -153,7 +153,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
           />
           <div className="plans plans-2">
             {s.plans.map((p, i) => (
-              <Plan key={p.name} {...p} featured={p.kind === "primary" && i > 0} />
+              <Plan key={p.name} {...p} href={p.href || undefined} featured={p.kind === "primary" && i > 0} />
             ))}
           </div>
           <p className="fine">

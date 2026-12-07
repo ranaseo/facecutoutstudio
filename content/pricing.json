@@ -1,0 +1,158 @@
+{
+  "answer": "Pay per file from {print}, or choose a monthly plan: {starter} for up to {starterFiles} files or {growth} for up to {growthFiles} files, covering every service. Face cutouts cost {face} per face, sticker sheets {sticker} and Etsy listing sets {etsySet}. Your first 3 files are free, and monthly plans have no contract.",
+  "plans": [
+    {
+      "name": "Pay as you go",
+      "price": "{print}–{etsySet}",
+      "unit": "item",
+      "items": [
+        "Pay per face, file, sheet or listing",
+        "No minimum order",
+        "2 free revisions per file",
+        "12–24h for print files"
+      ],
+      "cta": "Start free",
+      "kind": "ghost",
+      "featured": false
+    },
+    {
+      "name": "Starter plan",
+      "price": "{starter}",
+      "unit": "month",
+      "items": [
+        "Up to {starterFiles} files a month",
+        "All services included",
+        "Ready by 7 AM ET",
+        "Shared order folder"
+      ],
+      "cta": "Start with 3 free",
+      "kind": "primary",
+      "featured": true
+    },
+    {
+      "name": "Growth plan",
+      "price": "{growth}",
+      "unit": "month",
+      "items": [
+        "Up to {growthFiles} files a month",
+        "White label + NDA",
+        "Rush orders",
+        "Dedicated designer"
+      ],
+      "cta": "Talk to us",
+      "kind": "ghost",
+      "featured": false
+    }
+  ],
+  "customNote": "Need more than {growthFiles} files a month? Ask for a custom plan with your own hours and turnaround.",
+  "rows": [
+    {
+      "service": "Face cutout design",
+      "link": "/#how",
+      "price": "{face}",
+      "unit": "per face",
+      "counts": "1 file per face"
+    },
+    {
+      "service": "Print-ready files",
+      "link": "/print-ready-files-for-etsy-sellers/",
+      "price": "{print}",
+      "unit": "per file",
+      "counts": "1 file"
+    },
+    {
+      "service": "Sticker & confetti sheet",
+      "link": "/custom-face-sticker-design/",
+      "price": "{sticker}",
+      "unit": "per sheet",
+      "counts": "1 file per sheet"
+    },
+    {
+      "service": "Face tattoo sheet",
+      "link": "/custom-face-tattoo-design/",
+      "price": "{tattoo}",
+      "unit": "per sheet",
+      "counts": "1 file per sheet"
+    },
+    {
+      "service": "Etsy listing photo set",
+      "link": "/etsy-listing-image-design/",
+      "price": "{etsySet}",
+      "unit": "per listing (7 images)",
+      "counts": "7 files"
+    },
+    {
+      "service": "Etsy title and tags",
+      "link": "/etsy-listing-image-design/",
+      "price": "{etsyTags}",
+      "unit": "per listing",
+      "counts": "Add-on, not counted"
+    },
+    {
+      "service": "Shopify product image",
+      "link": "/shopify-product-image-design/",
+      "price": "{shopify}",
+      "unit": "per image",
+      "counts": "1 file per image"
+    },
+    {
+      "service": "White label design",
+      "link": "/white-label-design-for-print-shops/",
+      "price": "From {starter}",
+      "unit": "per month",
+      "counts": "Monthly plans only"
+    }
+  ],
+  "included": [
+    {
+      "title": "3 free files",
+      "text": "Try us with 3 real customer photos before you pay anything."
+    },
+    {
+      "title": "2 free revisions",
+      "text": "Each file includes two rounds of changes if something is not right."
+    },
+    {
+      "title": "All file formats",
+      "text": "PNG, PDF and SVG come with every face cutout at no extra cost."
+    },
+    {
+      "title": "Cut line included",
+      "text": "Cut paths for Cricut, Silhouette and die-cut machines are never an add-on."
+    },
+    {
+      "title": "Name and spelling check",
+      "text": "Every name and date is checked against your order sheet."
+    },
+    {
+      "title": "No contract",
+      "text": "Monthly plans can be paused or cancelled at any time."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does face cutout design cost?",
+      "a": "A face cutout costs {face} per face on pay as you go. Shops that send orders most days can use the Starter plan at {starter} a month for up to {starterFiles} files, or the Growth plan at {growth} a month for up to {growthFiles} files."
+    },
+    {
+      "q": "What counts as one file?",
+      "a": "One face cutout, one print-ready file, one sticker sheet, one tattoo sheet or one Shopify image each count as one file. An Etsy listing photo set counts as 7 files because it has 7 images."
+    },
+    {
+      "q": "Do unused files roll over to next month?",
+      "a": "No. Each monthly plan resets at the start of the month. If you often have files left over, a smaller plan or pay as you go may cost less."
+    },
+    {
+      "q": "Is there a contract or setup fee?",
+      "a": "There is no contract on monthly plans. You can pause or cancel at any time and restart when your busy season comes back."
+    },
+    {
+      "q": "Do you offer a free trial?",
+      "a": "Yes. Send 3 real customer photos and we return 3 print-ready files free, with no card needed, so you can check the quality before you pay."
+    },
+    {
+      "q": "How do I pay?",
+      "a": "Payment options and invoicing details are shared after your free trial, before your first paid order. Monthly plans are billed at the start of each month."
+    }
+  ]
+}

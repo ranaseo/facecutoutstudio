@@ -1,0 +1,280 @@
+"use client";
+
+import { useActionState, useState } from "react";
+
+type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
+export type SaveResult = { ok: boolean; message: string } | null;
+
+/** Friendly labels for content keys. Anything not listed is turned from camelCase into words. */
+const LABELS: Record<string, string> = {
+  nav: "Menu name",
+  tag: "Small tag",
+  blurb: "Short description (menu and cards)",
+  from: "Price line",
+  title: "Title",
+  desc: "Meta description",
+  serviceType: "Service type (schema)",
+  h1: "Main heading: plain part, pink part",
+  answer: "Answer paragraph (top of page)",
+  chips: "Chips under the buttons: bold part, rest",
+  visual: "Hero illustration",
+  defQ: "Definition question (H2)",
+  defA: "Definition answer",
+  defIntro: "Line before the list",
+  defList: "Definition list",
+  facts: "Key facts: label, value",
+  inclH2: "What's included: heading",
+  inclShort: "What's included: bold lead, rest",
+  incl: "What's included: title, text",
+  steps: "How it works: label, title, text",
+  specsH2: "Specs: heading",
+  specsShort: "Specs: bold lead, rest",
+  specsHead: "Specs table: column headings",
+  specs: "Specs table: rows",
+  specsCaption: "Specs table: caption",
+  plans: "Price plans",
+  offers: "Prices in schema",
+  faq: "Questions and answers",
+  related: "Related services (page addresses)",
+  q: "Question",
+  a: "Answer",
+  name: "Name",
+  price: "Price",
+  unit: "Per",
+  items: "List items",
+  cta: "Button text",
+  kind: "Button style",
+  href: "Button link",
+  featured: "Highlight this plan",
+  intro: "Intro line",
+  linkUrl: "Link address",
+  linkLabel: "Link text",
+  id: "Anchor id (no spaces)",
+  customNote: "Note under the plans",
+  rows: "Price table rows",
+  service: "Service",
+  link: "Link address",
+  counts: "Counts toward a plan as",
+  included: "What's included",
+  text: "Text",
+  faqGroups: "FAQ sections",
+  face: "Face cutout ($ per face)",
+  print: "Print-ready file ($ per file)",
+  sticker: "Sticker & confetti sheet ($ per sheet)",
+  tattoo: "Face tattoo sheet ($ per sheet)",
+  etsySet: "Etsy listing photo set ($ per listing)",
+  etsyTags: "Etsy title and tags ($ per listing)",
+  shopify: "Shopify product image ($ per image)",
+  starter: "Starter plan ($ per month)",
+  growth: "Growth plan ($ per month)",
+  starterFiles: "Starter plan: files per month",
+  growthFiles: "Growth plan: files per month",
+  email: "Contact email",
+  whatsapp: "WhatsApp number (digits only, with country code, e.g. 8801917112171)",
+  founder: "Founder name",
+  updated: "“Last updated” date shown on pages (YYYY-MM-DD)",
+  homeFaqRoot: "Homepage",
+};
+
+const OPTIONS: Record<string, string[]> = {
+  kind: ["primary", "ghost"],
+  visual: ["stack", "sheet", "cup", "tags", "questions", "hub"],
+};
+
+/** Keys whose value is a fixed-size pair or triple. */
+const FIXED = new Set(["h1", "inclShort", "specsShort"]);
+/** Keys that can't be changed here (they are page addresses or anchors other code relies on). */
+const LOCKED = new Set(["slug", "id"]);
+const LIMITS: Record<string, number> = { title: 60, desc: 155 };
+const LONG = new Set(["answer", "defA", "a", "desc", "intro", "blurb", "customNote", "text", "specsCaption"]);
+
+function label(key: string) {
+  if (LABELS[key]) return LABELS[key];
+  return key.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+}
+
+function blank(v: Json): Json {
+  if (typeof v === "string") return "";
+  if (typeof v === "number") return 0;
+  if (typeof v === "boolean") return false;
+  if (Array.isArray(v)) return v.length && Array.isArray(v[0]) ? [] : v.map(blank);
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blank(x)]));
+  return v;
+}
+
+function summary(v: Json, i: number): string {
+  if (typeof v === "string") return v || `Item ${i + 1}`;
+  if (Array.isArray(v)) return v.filter((x) => typeof x === "string").join(" · ") || `Item ${i + 1}`;
+  if (v && typeof v === "object") {
+    const first = ["q", "name", "title", "service", "nav"].map((k) => (v as Record<string, Json>)[k]).find((x) => typeof x === "string" && x);
+    return (first as string) || `Item ${i + 1}`;
+  }
+  return `Item ${i + 1}`;
+}
+
+function Text({ k, value, onChange, labelText }: { k: string; value: string; onChange: (v: string) => void; labelText?: string }) {
+  const limit = LIMITS[k];
+  const long = LONG.has(k) || value.length > 70 || value.includes("\n");
+  const opts = OPTIONS[k];
+  return (
+    <label className="fld">
+      {labelText !== "" && <span>{labelText ?? label(k)}</span>}
+      {opts ? (
+        <select value={value} onChange={(e) => onChange(e.target.value)}>
+          {opts.map((o) => (
+            <option key={o}>{o}</option>
+          ))}
+        </select>
+      ) : LOCKED.has(k) ? (
+        <input value={value} readOnly disabled />
+      ) : long ? (
+        <textarea value={value} rows={Math.min(8, Math.max(2, Math.ceil(value.length / 90)))} onChange={(e) => onChange(e.target.value)} />
+      ) : (
+        <input value={value} onChange={(e) => onChange(e.target.value)} />
+      )}
+      {limit && <small className={`count${value.length > limit ? " over" : ""}`}>{value.length} / {limit}</small>}
+    </label>
+  );
+}
+
+function Field({ k, value, onChange, fixed }: { k: string; value: Json; onChange: (v: Json) => void; fixed?: boolean }) {
+  if (typeof value === "string") return <Text k={k} value={value} onChange={onChange} />;
+  if (typeof value === "number")
+    return (
+      <label className="fld">
+        <span>{label(k)}</span>
+        <input type="number" value={value} onChange={(e) => onChange(Number(e.target.value))} />
+      </label>
+    );
+  if (typeof value === "boolean")
+    return (
+      <label className="fld" style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        <input type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} style={{ width: "auto" }} />
+        <span>{label(k)}</span>
+      </label>
+    );
+  if (Array.isArray(value)) return <ArrayField k={k} value={value} onChange={onChange} fixed={fixed || FIXED.has(k)} />;
+  if (value && typeof value === "object")
+    return (
+      <div className="je-obj">
+        {Object.entries(value).map(([ck, cv]) => (
+          <Field key={ck} k={ck} value={cv} onChange={(nv) => onChange({ ...value, [ck]: nv })} />
+        ))}
+      </div>
+    );
+  return null;
+}
+
+function ArrayField({ k, value, onChange, fixed }: { k: string; value: Json[]; onChange: (v: Json) => void; fixed?: boolean }) {
+  const set = (i: number, v: Json) => onChange(value.map((x, j) => (j === i ? v : x)));
+  const move = (i: number, d: number) => {
+    const j = i + d;
+    if (j < 0 || j >= value.length) return;
+    const next = [...value];
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange(next);
+  };
+  const remove = (i: number) => {
+    if (confirm("Remove this item?")) onChange(value.filter((_, j) => j !== i));
+  };
+  const add = () => onChange([...value, value.length ? blank(value[value.length - 1]) : ""]);
+  const allStrings = value.every((x) => typeof x === "string");
+  const tuples = value.length > 0 && value.every((x) => Array.isArray(x) && x.every((y) => typeof y === "string"));
+
+  // A fixed pair/triple of strings: show side by side.
+  if (fixed && allStrings) {
+    return (
+      <fieldset className="je-group">
+        <legend>{label(k)}</legend>
+        <div className="je-tuple">
+          {value.map((x, i) => (
+            <Text key={i} k={`${k}.${i}`} value={x as string} labelText="" onChange={(v) => set(i, v)} />
+          ))}
+        </div>
+      </fieldset>
+    );
+  }
+
+  const tools = (i: number) =>
+    fixed ? null : (
+      <span className="je-tools">
+        <button type="button" onClick={() => move(i, -1)} aria-label="Move up">↑</button>
+        <button type="button" onClick={() => move(i, 1)} aria-label="Move down">↓</button>
+        <button type="button" onClick={() => remove(i)} aria-label="Remove">✕</button>
+      </span>
+    );
+
+  return (
+    <fieldset className="je-group">
+      <legend>{label(k)}</legend>
+      <div className="je-arr">
+        {value.map((x, i) =>
+          typeof x === "string" ? (
+            <div className="je-row" key={i}>
+              <Text k={k === "related" ? "related" : "item"} value={x} labelText="" onChange={(v) => set(i, v)} />
+              {tools(i)}
+            </div>
+          ) : tuples ? (
+            <div className="je-row" key={i}>
+              <div className="je-tuple">
+                {(x as string[]).map((y, yi) => (
+                  <Text key={yi} k="cell" value={y} labelText="" onChange={(v) => set(i, (x as string[]).map((z, zi) => (zi === yi ? v : z)))} />
+                ))}
+              </div>
+              {tools(i)}
+            </div>
+          ) : (
+            <details className="je-item" key={i}>
+              <summary>
+                <span className="t">{summary(x, i)}</span>
+                {tools(i)}
+              </summary>
+              <div className="je-body">
+                <Field k={k} value={x} onChange={(v) => set(i, v)} />
+              </div>
+            </details>
+          ),
+        )}
+        {!fixed && (
+          <button type="button" className="je-add" onClick={add}>
+            + Add {k === "faq" ? "question" : "item"}
+          </button>
+        )}
+      </div>
+    </fieldset>
+  );
+}
+
+/**
+ * Edits any JSON content document as a form, then sends it to `action` as the "json" field.
+ * Keys can't be added or removed (pages depend on them); list items can.
+ */
+export function JsonEditor({
+  initial,
+  action,
+  hidden,
+  rootKey = "root",
+}: {
+  rootKey?: string;
+  initial: Json;
+  action: (prev: SaveResult, fd: FormData) => Promise<SaveResult>;
+  hidden?: Record<string, string>;
+}) {
+  const [value, setValue] = useState<Json>(initial);
+  const [state, formAction, pending] = useActionState(action, null);
+  return (
+    <form action={formAction} className="je">
+      {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
+      <input type="hidden" name="json" value={JSON.stringify(value)} />
+      <Field k={rootKey} value={value} onChange={setValue} />
+      <div className="sticky-save">
+        <div className="f-actions">
+          <button className="btn btn-primary" disabled={pending}>
+            {pending ? "Saving…" : "Save changes"}
+          </button>
+          {state && <span className={`msg ${state.ok ? "ok" : "err"}`}>{state.message}</span>}
+        </div>
+      </div>
+    </form>
+  );
+}

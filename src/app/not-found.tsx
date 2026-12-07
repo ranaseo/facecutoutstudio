@@ -1,7 +1,12 @@
 import Link from "next/link";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 
 export default function NotFound() {
   return (
+    <>
+      <Header />
+      <main id="main">
     <section>
       <div className="container" style={{ maxWidth: 720 }}>
         <span className="eyebrow">404</span>
@@ -18,5 +23,8 @@ export default function NotFound() {
         </ul>
       </div>
     </section>
+      </main>
+      <Footer />
+    </>
   );
 }

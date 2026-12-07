@@ -1,4 +1,6 @@
 import { SITE } from "@/lib/site";
+import { usingLocalStore } from "@/lib/server/store";
+import { TrialForm } from "./TrialForm";
 
 const SUBJECT = "Free trial: 3 face cutouts";
 const BODY = [
@@ -33,22 +35,20 @@ export function FreeTrialSection() {
             </ul>
           </div>
           <div className="contact-card">
-            <h3>How to send your photos</h3>
-            <ol>
-              <li>Pick 3 real customer photos.</li>
-              <li>Tell us the product, print size and your shop link.</li>
-              <li>Send them by email{whatsapp ? " or WhatsApp" : ""}. We reply within 24 hours.</li>
-            </ol>
-            <a className="btn btn-primary" href={mailto}>
-              Email your 3 photos →
-            </a>
-            {whatsapp && (
-              <a className="btn btn-whatsapp" href={whatsapp} target="_blank" rel="noopener">
-                Send on WhatsApp
-              </a>
-            )}
+            <h3>Start your free trial</h3>
+            <TrialForm local={usingLocalStore} />
             <p className="contact-note">
-              Or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              Prefer email{whatsapp ? " or WhatsApp" : ""}? <a href={mailto}>Email your photos</a>
+              {whatsapp && (
+                <>
+                  {" "}
+                  or{" "}
+                  <a href={whatsapp} target="_blank" rel="noopener">
+                    message us on WhatsApp
+                  </a>
+                </>
+              )}
+              .
             </p>
           </div>
         </div>

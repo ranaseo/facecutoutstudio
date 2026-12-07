@@ -1,0 +1,80 @@
+{
+  "faq": [
+    {
+      "q": "What photo quality do you need for a face cutout?",
+      "a": "A clear, front-facing photo where the face is well lit and nothing covers it. Phone photos work well. Send the original file rather than a screenshot, because screenshots and social media downloads are compressed. If a photo won't print sharply, we tell you before we start."
+    },
+    {
+      "q": "How long does face cutout design take?",
+      "a": "Standard orders are delivered within 12 to 24 hours. Orders sent by 9 PM Eastern are usually ready by 7 AM Eastern the next morning, because our studio in Dhaka works during US night hours. Rush delivery is available on the Growth plan."
+    },
+    {
+      "q": "What file formats do you deliver?",
+      "a": "Every face cutout comes as a 300 DPI transparent PNG, a print-ready PDF with the cut line, and an SVG cut path. Temporary tattoo files are mirrored for tattoo paper. All files are sized to your printer's specs and named with your order numbers."
+    },
+    {
+      "q": "Do the files work with Cricut and Silhouette?",
+      "a": "Yes. The SVG cut path and the PDF cut line work with Cricut Print Then Cut, Silhouette Studio and most die-cut machines. Tell us which machine and software you use, and we set up the files to match."
+    },
+    {
+      "q": "Can you work under my shop's name?",
+      "a": "Yes. With white label service we never contact your customers, files carry no watermark or credit, and we sign an NDA on request. Many print shops use Face Cutout Studio as their behind-the-scenes design team."
+    },
+    {
+      "q": "How much does face cutout design cost?",
+      "a": "A single face cutout costs {face}. Shops that send orders every day can choose the Starter plan at {starter} a month for up to {starterFiles} files or the Growth plan at {growth} a month for up to {growthFiles} files. Your first 3 cutouts are free."
+    },
+    {
+      "q": "What if my customer's photo is blurry?",
+      "a": "Slightly blurry or low-resolution photos can usually be cleaned and upscaled to print well. If a photo is too small or blurry to give a good result, we tell you before starting so you can ask your customer for a better one."
+    },
+    {
+      "q": "How do I send orders in bulk?",
+      "a": "Share a Google Drive or Dropbox folder with an order sheet listing names, sizes and products, or email the photos. Finished files go back to the same folder, named with your order numbers, so you can print straight away."
+    }
+  ],
+  "plans": [
+    {
+      "name": "Pay as you go",
+      "price": "{face}",
+      "unit": "cutout",
+      "items": [
+        "Single face cutouts",
+        "12–24h turnaround",
+        "PNG, PDF and SVG files",
+        "2 free revisions"
+      ],
+      "cta": "Start free",
+      "kind": "ghost",
+      "featured": false
+    },
+    {
+      "name": "Starter plan",
+      "price": "{starter}",
+      "unit": "month",
+      "items": [
+        "Up to {starterFiles} files a month",
+        "All services included",
+        "Ready by 7 AM ET",
+        "Shared order folder"
+      ],
+      "cta": "Start with 3 free",
+      "kind": "primary",
+      "featured": true
+    },
+    {
+      "name": "Growth plan",
+      "price": "{growth}",
+      "unit": "month",
+      "items": [
+        "Up to {growthFiles} files a month",
+        "White label + NDA",
+        "Rush orders",
+        "Dedicated designer"
+      ],
+      "cta": "Talk to us",
+      "kind": "ghost",
+      "featured": false
+    }
+  ]
+}

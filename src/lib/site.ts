@@ -1,12 +1,14 @@
+import { dateLabel, plain, priceNumber, settings } from "./content";
+
 export const SITE = {
   name: "Face Cutout Studio",
   url: "https://facecutoutstudio.com",
-  email: "facecutoutstudio@gmail.com",
-  // WhatsApp number in international format, digits only (e.g. "8801XXXXXXXXX"). Leave empty to hide the WhatsApp button.
-  whatsapp: "8801917112171" as string,
-  founder: "Al Rubel Rana",
-  updated: "2026-11-12",
-  updatedLabel: "November 12, 2026",
+  email: settings.email,
+  // WhatsApp number in international format, digits only. Empty hides the WhatsApp buttons.
+  whatsapp: settings.whatsapp as string,
+  founder: settings.founder,
+  updated: settings.updated,
+  updatedLabel: dateLabel(settings.updated),
   ogImage: "/og-face-cutout-studio.jpg",
   areaServed: ["US", "CA", "GB", "AU"],
 } as const;
@@ -16,6 +18,7 @@ export const NAV = [
   { href: "/file-specs/", label: "File specs" },
   { href: "/pricing/", label: "Pricing" },
   { href: "/faq/", label: "FAQ" },
+  { href: "/blog/", label: "Blog" },
 ] as const;
 
 export function abs(path: string) {
@@ -42,7 +45,7 @@ export function faqLd(faq: { q: string; a: string }[]) {
     mainEntity: faq.map((f) => ({
       "@type": "Question",
       name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+      acceptedAnswer: { "@type": "Answer", text: plain(f.a) },
     })),
   };
 }
@@ -73,7 +76,7 @@ export function serviceLd(opts: {
     offers: opts.offers.map((o) => ({
       "@type": "Offer",
       name: o.name,
-      price: Number(o.price).toFixed(2),
+      price: Number(priceNumber(o.price)).toFixed(2),
       priceCurrency: "USD",
       description: `Per ${o.unit}`,
     })),

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Crumb } from "@/lib/site";
+import { Rich } from "@/lib/content";
 
 export function JsonLd({ data }: { data: object }) {
   return (
@@ -66,6 +67,7 @@ export function SectionHead({
   );
 }
 
+/** A question and answer. A string answer may contain price tokens and [label](/link) markup. */
 export type QA = { q: string; a: React.ReactNode; text?: string };
 
 export function FaqList({ items, firstOpen = true }: { items: QA[]; firstOpen?: boolean }) {
@@ -76,7 +78,7 @@ export function FaqList({ items, firstOpen = true }: { items: QA[]; firstOpen?: 
           <summary>
             <h3>{f.q}</h3>
           </summary>
-          <p>{f.a}</p>
+          <p>{typeof f.a === "string" ? <Rich text={f.a} /> : f.a}</p>
         </details>
       ))}
     </div>

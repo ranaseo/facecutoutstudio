@@ -4,7 +4,8 @@ import { BeforeAfter } from "@/components/BeforeAfter";
 import { Toc } from "@/components/Toc";
 import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { CutLine, DataTable, FaqList, JsonLd, KeyFacts, Plan, SectionHead } from "@/components/ui";
-import { HOME_FAQ, SERVICES } from "@/lib/home";
+import { HOME_FAQ, HOME_PLANS, SERVICES } from "@/lib/home";
+import { fill, prices } from "@/lib/content";
 import { SITE, abs, faqLd, graph } from "@/lib/site";
 
 const TITLE = "Face Cutout Design Service for Etsy & Shopify Sellers";
@@ -87,9 +88,9 @@ const ld = graph([
     areaServed: SITE.areaServed,
     audience: { "@type": "BusinessAudience", audienceType: "Etsy sellers, Shopify stores and print shops" },
     offers: [
-      { "@type": "Offer", name: "Pay as you go", price: "3.00", priceCurrency: "USD", description: "Per face cutout" },
-      { "@type": "Offer", name: "Starter plan", price: "249.00", priceCurrency: "USD", description: "Per month, up to 100 files" },
-      { "@type": "Offer", name: "Growth plan", price: "499.00", priceCurrency: "USD", description: "Per month, up to 250 files" },
+      { "@type": "Offer", name: "Pay as you go", price: prices.face.toFixed(2), priceCurrency: "USD", description: "Per face cutout" },
+      { "@type": "Offer", name: "Starter plan", price: prices.starter.toFixed(2), priceCurrency: "USD", description: `Per month, up to ${prices.starterFiles} files` },
+      { "@type": "Offer", name: "Growth plan", price: prices.growth.toFixed(2), priceCurrency: "USD", description: `Per month, up to ${prices.growthFiles} files` },
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -129,7 +130,7 @@ export default function Home() {
             <p className="answer">
               Face Cutout Studio turns your customers&apos; photos into print-ready face cutouts. We remove the background, clean
               the hair and edges, add a white border and a cut line, and deliver 300 DPI PNG, PDF and SVG files within 12–24
-              hours. Single cutouts start at $3, and your first 3 are free.
+              hours. Single cutouts start at {fill("{face}")}, and your first 3 are free.
             </p>
             <div className="cta-row">
               <a className="btn btn-primary" href="#free">
@@ -194,7 +195,7 @@ export default function Home() {
               ["Resolution", "300 DPI at final print size"],
               ["File formats", "Transparent PNG, PDF with cut line, SVG cut path"],
               ["Works with", "Cricut, Silhouette, die-cut machines, UV DTF and sublimation printers"],
-              ["Price", "From $3 per cutout; monthly plans from $249"],
+              ["Price", fill("From {face} per cutout; monthly plans from {starter}")],
               ["Free trial", "First 3 cutouts free, no card needed"],
               ["Studio", "Dhaka, Bangladesh; serving the US, Canada, UK and Australia"],
             ]}
@@ -237,7 +238,7 @@ export default function Home() {
                   <strong>3 free</strong>to test us
                 </div>
               </div>
-              <span className="from">From $3 per cutout</span>
+              <span className="from">{fill("From {face} per cutout")}</span>
               <span className="go">How it works →</span>
             </a>
             {SERVICES.map((s) => (
@@ -432,7 +433,7 @@ export default function Home() {
               ["Cut line", "Drawn by hand each time", "Often extra or not offered", "Included for Cricut, Silhouette or die-cut"],
               ["Party product know-how", "Yours", "General graphic design", "Face cutouts, confetti, tattoos and cups every day"],
               ["White label", "Not needed", "Rarely", "Yes, with NDA"],
-              ["Cost", "Your hours", "Per gig", "From $3 per cutout"],
+              ["Cost", "Your hours", "Per gig", fill("From {face} per cutout")],
             ]}
           />
         </div>
@@ -447,14 +448,14 @@ export default function Home() {
             title="How much does face cutout design cost?"
             short={
               <>
-                <b>$3 per cutout</b>, or a monthly plan from $249 if you send orders every day. Your first 3 cutouts are free.
+                <b>{fill("{face}")} per cutout</b>, or a monthly plan from {fill("{starter}")} if you send orders every day. Your first 3 cutouts are free.
               </>
             }
           />
           <div className="plans">
-            <Plan name="Pay as you go" price="$3" unit="cutout" items={["Single face cutouts", "12–24h turnaround", "PNG, PDF and SVG files", "2 free revisions"]} cta="Start free" kind="ghost" href="#free" />
-            <Plan name="Starter plan" price="$249" unit="month" items={["Up to 100 files a month", "All services included", "Ready by 7 AM ET", "Shared order folder"]} cta="Start with 3 free" kind="primary" featured href="#free" />
-            <Plan name="Growth plan" price="$499" unit="month" items={["Up to 250 files a month", "White label + NDA", "Rush orders", "Dedicated designer"]} cta="Talk to us" kind="ghost" href="#free" />
+            {HOME_PLANS.map((p) => (
+              <Plan key={p.name} {...p} href="#free" />
+            ))}
           </div>
           <p className="fine">
             Prices in USD, updated October 2026. No contract; pause or cancel monthly plans anytime.{" "}
