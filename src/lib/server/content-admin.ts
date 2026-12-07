@@ -7,7 +7,7 @@ export const DOCS = {
   services: { path: "content/services.json", title: "Service pages", about: "All text, specs, plans and FAQs on the six service pages." },
   pricing: { path: "content/pricing.json", title: "Pricing page", about: "Plans, the price table, what's included and the pricing FAQ." },
   faq: { path: "content/faq.json", title: "FAQ page", about: "All questions on the FAQ page, grouped by topic." },
-  home: { path: "content/home.json", title: "Homepage", about: "Homepage FAQ and the three plans in the homepage pricing section." },
+  home: { path: "content/home.json", title: "Homepage", about: "Every text block on the homepage, section by section: hero, services, steps, specs, photo guide, turnaround, pricing, founder and FAQ." },
 } as const;
 
 export type DocName = keyof typeof DOCS;

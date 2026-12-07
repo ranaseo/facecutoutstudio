@@ -4,13 +4,14 @@ import { BeforeAfter } from "@/components/BeforeAfter";
 import { Toc } from "@/components/Toc";
 import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { CutLine, DataTable, FaqList, JsonLd, KeyFacts, Plan, SectionHead } from "@/components/ui";
-import { HOME_FAQ, HOME_PLANS, SERVICES } from "@/lib/home";
-import { fill, prices } from "@/lib/content";
+import { HOME, HOME_FAQ, HOME_PLANS, SERVICES } from "@/lib/home";
+import { FAQ_COUNT } from "@/lib/faq";
+import { Rich, prices } from "@/lib/content";
 import { SITE, abs, faqLd, graph } from "@/lib/site";
 
-const TITLE = "Face Cutout Design Service for Etsy & Shopify Sellers";
-const DESC =
-  "Print-ready face cutouts, sticker sheets, tattoo files and cup wraps from your customers' photos. 300 DPI, cut line included, 12–24h turnaround. First 3 cutouts free.";
+const H = HOME;
+const TITLE = H.seo.title;
+const DESC = H.seo.description;
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Face Cutout Studio` },
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     title: TITLE,
-    description: "Customer photo in, print-ready face cutout out. 300 DPI, cut line included, ready by your US morning.",
+    description: H.seo.shareText,
     url: "/",
   },
 };
@@ -115,6 +116,16 @@ const TOC: [string, string][] = [
   ["faq", "FAQ"],
 ];
 
+/** A [bold lead, rest] pair from content, as used under section headings. */
+function Short({ p }: { p: [string, string] }) {
+  return (
+    <>
+      {p[0] && <b>{p[0]}</b>}
+      <Rich text={p[1]} />
+    </>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -125,44 +136,37 @@ export default function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1 id="h1">
-              Face cutout design service for <span className="hl">Etsy &amp; Shopify sellers</span>
+              {H.hero.h1[0]}
+              <span className="hl">{H.hero.h1[1]}</span>
             </h1>
             <p className="answer">
-              Face Cutout Studio turns your customers&apos; photos into print-ready face cutouts. We remove the background, clean
-              the hair and edges, add a white border and a cut line, and deliver 300 DPI PNG, PDF and SVG files within 12–24
-              hours. Single cutouts start at {fill("{face}")}, and your first 3 are free.
+              <Rich text={H.hero.answer} />
             </p>
             <div className="cta-row">
               <a className="btn btn-primary" href="#free">
-                Get 3 free cutouts →
+                {H.hero.primaryButton}
               </a>
-              <Link className="btn btn-ghost" href="/file-specs/">
-                See file specs
+              <Link className="btn btn-ghost" href={H.hero.secondaryLink}>
+                {H.hero.secondaryButton}
               </Link>
             </div>
             <ul className="facts-chips" aria-label="Key facts">
-              <li>
-                <b>12–24h</b> turnaround
-              </li>
-              <li>
-                <b>300 DPI</b> + cut line
-              </li>
-              <li>
-                <b>PNG · PDF · SVG</b>
-              </li>
-              <li>
-                <b>White label</b> &amp; NDA
-              </li>
+              {H.hero.chips.map(([b, rest]) => (
+                <li key={b + rest}>
+                  <b>{b}</b>
+                  {rest}
+                </li>
+              ))}
             </ul>
           </div>
 
           <figure className="hero-fig" style={{ margin: 0 }}>
             <div className="ba-wrap">
               <BeforeAfter />
-              <span className="sticker">Cut line included</span>
-              <span className="sticker two">300 DPI</span>
+              {H.hero.stickers[0] && <span className="sticker">{H.hero.stickers[0]}</span>}
+              {H.hero.stickers[1] && <span className="sticker two">{H.hero.stickers[1]}</span>}
             </div>
-            <figcaption>Before and after: a customer photo prepared as a face on a stick cutout. Drag to compare.</figcaption>
+            <figcaption>{H.hero.caption}</figcaption>
           </figure>
         </div>
       </section>
@@ -173,33 +177,19 @@ export default function Home() {
       <section id="what" aria-labelledby="what-h">
         <div className="container def-grid">
           <div className="def">
-            <span className="eyebrow">Definition</span>
-            <h2 id="what-h">What is a face cutout design service?</h2>
+            <span className="eyebrow">{H.what.eyebrow}</span>
+            <h2 id="what-h">{H.what.h2}</h2>
             <p className="big">
-              A face cutout design service takes a customer&apos;s photo and returns a print-ready file of just the face or head,
-              with the background removed, edges cleaned, a white border added and a cut line drawn for the cutting machine.
+              <Rich text={H.what.answer} />
             </p>
-            <p>Sellers of personalized party products use these files for:</p>
+            <p>{H.what.listIntro}</p>
             <ul>
-              <li>Face on a stick and big head cutouts</li>
-              <li>Face confetti and die-cut sticker sheets</li>
-              <li>Temporary face tattoos</li>
-              <li>Photo cups, shot glasses and banners</li>
+              {H.what.list.map((i) => (
+                <li key={i}>{i}</li>
+              ))}
             </ul>
           </div>
-          <KeyFacts
-            title="Face Cutout Studio: key facts"
-            facts={[
-              ["Who it's for", "Etsy sellers, Shopify stores and print shops selling personalized party products"],
-              ["Turnaround", "12–24 hours; orders sent by 9 PM ET are ready by 7 AM ET"],
-              ["Resolution", "300 DPI at final print size"],
-              ["File formats", "Transparent PNG, PDF with cut line, SVG cut path"],
-              ["Works with", "Cricut, Silhouette, die-cut machines, UV DTF and sublimation printers"],
-              ["Price", fill("From {face} per cutout; monthly plans from {starter}")],
-              ["Free trial", "First 3 cutouts free, no card needed"],
-              ["Studio", "Dhaka, Bangladesh; serving the US, Canada, UK and Australia"],
-            ]}
-          />
+          <KeyFacts title={H.what.factsTitle} facts={H.what.facts} />
         </div>
       </section>
 
@@ -208,38 +198,22 @@ export default function Home() {
       {/* SERVICES */}
       <section id="services" aria-labelledby="svc-h">
         <div className="container">
-          <SectionHead
-            eyebrow="Services"
-            id="svc-h"
-            title="What design services does Face Cutout Studio offer?"
-            short={
-              <>
-                <b>Seven services</b> cover every file a personalized party shop needs, from the face cutout itself to the
-                listing images that sell it.
-              </>
-            }
-          />
+          <SectionHead eyebrow={H.services.eyebrow} id="svc-h" title={H.services.h2} short={<Short p={H.services.short} />} />
           <div className="bento">
             <a className="tile big" href="#how">
-              <span className="tag">Most ordered</span>
-              <h3>Face cutout design</h3>
-              <p>
-                Face on a stick, big head cutouts and group photo props. Hair cleaned strand by strand, white border added, cut
-                line drawn for your machine.
-              </p>
+              <span className="tag">{H.services.featuredTag}</span>
+              <h3>{H.services.featuredTitle}</h3>
+              <p>{H.services.featuredText}</p>
               <div className="mini">
-                <div>
-                  <strong>8&quot;–24&quot;</strong>head sizes
-                </div>
-                <div>
-                  <strong>12–24h</strong>turnaround
-                </div>
-                <div>
-                  <strong>3 free</strong>to test us
-                </div>
+                {H.services.featuredStats.map(([big, small]) => (
+                  <div key={big + small}>
+                    <strong>{big}</strong>
+                    {small}
+                  </div>
+                ))}
               </div>
-              <span className="from">{fill("From {face} per cutout")}</span>
-              <span className="go">How it works →</span>
+              <span className="from">{H.services.featuredPrice}</span>
+              <span className="go">{H.services.featuredLinkText}</span>
             </a>
             {SERVICES.map((s) => (
               <Link className="tile" href={`/${s.slug}/`} key={s.slug}>
@@ -250,9 +224,9 @@ export default function Home() {
               </Link>
             ))}
             <Link className="tile wide" href="/services/">
-              <span className="tag">Not sure which one?</span>
-              <h3>Send one real order and we&apos;ll show you</h3>
-              <span className="go">Compare all services →</span>
+              <span className="tag">{H.services.lastTileTag}</span>
+              <h3>{H.services.lastTileTitle}</h3>
+              <span className="go">{H.services.lastTileLinkText}</span>
             </Link>
           </div>
         </div>
@@ -261,35 +235,15 @@ export default function Home() {
       {/* HOW IT WORKS */}
       <section id="how" aria-labelledby="how-h" style={{ paddingTop: 0 }}>
         <div className="container">
-          <SectionHead
-            eyebrow="How it works"
-            id="how-h"
-            title="How does ordering a face cutout work?"
-            short={
-              <>
-                <b>Three steps:</b> you share the customer photo, we design and check the file, and it comes back to your folder
-                ready to print.
-              </>
-            }
-          />
+          <SectionHead eyebrow={H.how.eyebrow} id="how-h" title={H.how.h2} short={<Short p={H.how.short} />} />
           <ol className="steps">
-            <li>
-              <span className="t">You · 2 minutes</span>
-              <h3>Send the photo</h3>
-              <p>Drop customer photos and order notes into a shared Google Drive or Dropbox folder, or email them.</p>
-            </li>
-            <li>
-              <span className="t">Studio · 12–24 hours</span>
-              <h3>We design and check</h3>
-              <p>
-                We cut out the face, clean the edges, add the border and cut line, and check names and sizes against your order.
-              </p>
-            </li>
-            <li>
-              <span className="t">You · ready to print</span>
-              <h3>Print and ship</h3>
-              <p>Finished files come back to the same folder, named with your order numbers and sized for your printer.</p>
-            </li>
+            {H.how.steps.map(([t, h, p]) => (
+              <li key={h}>
+                <span className="t">{t}</span>
+                <h3>{h}</h3>
+                <p>{p}</p>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
@@ -297,71 +251,36 @@ export default function Home() {
       {/* FILE SPECS */}
       <section id="specs" aria-labelledby="specs-h" style={{ paddingTop: 0 }}>
         <div className="container">
-          <SectionHead
-            eyebrow="File specs"
-            id="specs-h"
-            title="What file specs do you deliver? (2026)"
-            short={
-              <>
-                <b>Every file is 300 DPI at final print size</b>, with a cut line wherever the product is cut. Here are the
-                standard specs for each product.
-              </>
-            }
-          />
-          <DataTable
-            caption={
-              <>
-                Standard specs as of October 2026. Custom sizes on request. <Link href="/file-specs/">Full file specs →</Link>
-              </>
-            }
-            head={["Product", "Common sizes", "Resolution", "Files delivered", "Cut / trim"]}
-            rows={[
-              ["Face on a stick", '8", 12", 18", 24" head height', "300 DPI", "PNG, PDF, SVG", '0.25" white border + cut path'],
-              ["Face confetti & stickers", '1"–3" faces on 8.5 × 11" sheets', "300 DPI", "PDF, PNG, SVG", "Kiss-cut or die-cut path"],
-              ["Temporary tattoos", '1.5"–3" faces', "300 DPI", "PDF (mirrored), PNG", "Trim marks"],
-              ["Cups & shot glasses", "Sized to your wrap template", "300 DPI", "PNG, PDF", "Not needed"],
-              ["Banners", 'Up to 72" wide', "150–300 DPI", "PDF", "Bleed + trim marks"],
-              ["Etsy & Shopify images", "Sized to each platform's current guidelines", "Web-optimized", "JPG, WebP", "Not needed"],
-            ]}
-          />
+          <SectionHead eyebrow={H.specs.eyebrow} id="specs-h" title={H.specs.h2} short={<Short p={H.specs.short} />} />
+          <DataTable caption={<Rich text={H.specs.caption} />} head={H.specs.head} rows={H.specs.rows} />
         </div>
       </section>
 
       {/* PHOTO GUIDE */}
       <section id="photos" aria-labelledby="photos-h" style={{ paddingTop: 0 }}>
         <div className="container">
-          <SectionHead
-            eyebrow="Photo guide"
-            id="photos-h"
-            title="What kind of photo makes the best face cutout?"
-            short={
-              <>
-                <b>A clear, front-facing, well-lit photo</b> where nothing covers the face. Phone photos work. Share this
-                checklist with your customers.
-              </>
-            }
-          />
+          <SectionHead eyebrow={H.photos.eyebrow} id="photos-h" title={H.photos.h2} short={<Short p={H.photos.short} />} />
           <div className="checks">
             <div className="check good">
               <h3>
-                <small>Works best</small>Photos that print sharp
+                <small>{H.photos.goodLabel}</small>
+                {H.photos.goodTitle}
               </h3>
               <ul>
-                <li>Face looks straight at the camera or slightly to the side</li>
-                <li>Even daylight or indoor light, no harsh shadows</li>
-                <li>Original file sent from the phone, not a screenshot</li>
-                <li>Whole head in frame, including hair</li>
+                {H.photos.good.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
               </ul>
             </div>
             <div className="check bad">
               <h3>
-                <small>Avoid</small>Photos that cause problems
+                <small>{H.photos.badLabel}</small>
+                {H.photos.badTitle}
               </h3>
               <ul>
-                <li>Sunglasses, hands or drinks covering the face</li>
-                <li>Photos cropped from far away group shots</li>
-                <li>Heavy filters or face-changing beauty apps</li>
-                <li>Images saved from social media (often compressed)</li>
+                {H.photos.bad.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
               </ul>
             </div>
           </div>
@@ -373,68 +292,39 @@ export default function Home() {
         <div className="container night">
           <div>
             <div className="head" style={{ marginBottom: 32 }}>
-              <span className="eyebrow">Turnaround</span>
-              <h2 id="ta-h">How fast is turnaround for US sellers?</h2>
+              <span className="eyebrow">{H.turnaround.eyebrow}</span>
+              <h2 id="ta-h">{H.turnaround.h2}</h2>
               <p className="short">
-                <b>Send orders by 9 PM Eastern and the files are ready by 7 AM Eastern.</b> Our studio in Dhaka works while the
-                US sleeps, 10–11 hours ahead of New York.
+                <Short p={H.turnaround.short} />
               </p>
             </div>
             <div className="clock">
-              <div>
-                <small>You</small>
-                <time dateTime="21:00">9 PM ET</time>
-                <p>Upload the day&apos;s orders before bed.</p>
-              </div>
-              <div>
-                <small>Studio</small>
-                <span className="when">Overnight</span>
-                <p>We cut, clean and check every file during our working day.</p>
-              </div>
-              <div>
-                <small>You</small>
-                <time dateTime="07:00">7 AM ET</time>
-                <p>Files are in your folder, ready to print.</p>
-              </div>
+              {H.turnaround.timeline.map(([who, when, what], i) => (
+                <div key={i}>
+                  <small>{who}</small>
+                  <span className="when">{when}</span>
+                  <p>{what}</p>
+                </div>
+              ))}
             </div>
           </div>
-          <DataTable
-            caption="Standard orders. Rush delivery available on the Growth plan."
-            head={["Your time zone", "Send by", "Ready by"]}
-            rows={[
-              ["Eastern (ET)", "9 PM", "7 AM"],
-              ["Central (CT)", "8 PM", "6 AM"],
-              ["Mountain (MT)", "7 PM", "5 AM"],
-              ["Pacific (PT)", "6 PM", "4 AM"],
-            ]}
-          />
+          <DataTable caption={<Rich text={H.turnaround.caption} />} head={H.turnaround.tableHead} rows={H.turnaround.rows} />
         </div>
       </section>
 
       {/* COMPARE */}
       <section id="compare" aria-labelledby="cmp-h">
         <div className="container">
-          <SectionHead
-            eyebrow="Compare"
-            id="cmp-h"
-            title="Should you edit photos yourself or outsource them?"
-            short={
-              <>
-                <b>Outsourcing pays off once editing takes more of your day than selling.</b> Here&apos;s how the three common
-                options compare.
-              </>
-            }
-          />
+          <SectionHead eyebrow={H.compare.eyebrow} id="cmp-h" title={H.compare.h2} short={<Short p={H.compare.short} />} />
           <DataTable
             usCol={3}
-            head={[<span className="sr" key="f">Factor</span>, "Doing it yourself", "General freelance gigs", "Face Cutout Studio"]}
-            rows={[
-              ["Turnaround", "Whenever you find time", "Varies by freelancer", "12–24h, ready by 7 AM ET"],
-              ["Cut line", "Drawn by hand each time", "Often extra or not offered", "Included for Cricut, Silhouette or die-cut"],
-              ["Party product know-how", "Yours", "General graphic design", "Face cutouts, confetti, tattoos and cups every day"],
-              ["White label", "Not needed", "Rarely", "Yes, with NDA"],
-              ["Cost", "Your hours", "Per gig", fill("From {face} per cutout")],
+            head={[
+              <span className="sr" key="f">
+                Factor
+              </span>,
+              ...H.compare.head,
             ]}
+            rows={H.compare.rows}
           />
         </div>
       </section>
@@ -442,24 +332,14 @@ export default function Home() {
       {/* PRICING */}
       <section id="pricing" aria-labelledby="price-h" style={{ paddingTop: 0 }}>
         <div className="container">
-          <SectionHead
-            eyebrow="Pricing"
-            id="price-h"
-            title="How much does face cutout design cost?"
-            short={
-              <>
-                <b>{fill("{face}")} per cutout</b>, or a monthly plan from {fill("{starter}")} if you send orders every day. Your first 3 cutouts are free.
-              </>
-            }
-          />
+          <SectionHead eyebrow={H.pricing.eyebrow} id="price-h" title={H.pricing.h2} short={<Short p={H.pricing.short} />} />
           <div className="plans">
             {HOME_PLANS.map((p) => (
               <Plan key={p.name} {...p} href="#free" />
             ))}
           </div>
           <p className="fine">
-            Prices in USD, updated October 2026. No contract; pause or cancel monthly plans anytime.{" "}
-            <Link href="/pricing/">See every service price →</Link>
+            <Rich text={H.pricing.fine} />
           </p>
         </div>
       </section>
@@ -475,28 +355,21 @@ export default function Home() {
             (4:5, real photo)
           </div>
           <div className="author-copy">
-            <span className="eyebrow">Who designs your files</span>
+            <span className="eyebrow">{H.author.eyebrow}</span>
             <h2 id="author-h" className="sr">
               About the founder
             </h2>
-            <blockquote>
-              “I design custom face and party products for a US party brand every day. Face Cutout Studio brings that same daily
-              workflow to your shop.”
-            </blockquote>
+            <blockquote>{H.author.quote}</blockquote>
             <p>
-              <strong style={{ color: "var(--ink)" }}>{SITE.founder}</strong>, founder and lead designer. Al prepares face cutouts,
-              confetti, tattoo and cup files for a US personalized party brand. He also works in SEO and social media marketing,
-              so he knows what makes a product image sell as well as print.
+              <strong style={{ color: "var(--ink)" }}>{SITE.founder}</strong>, <Rich text={H.author.bio} />
             </p>
             <ul className="creds">
-              <li>Daily custom party product design</li>
-              <li>Canva &amp; photo editing</li>
-              <li>
-                <b>5,000+</b> keywords ranked
-              </li>
-              <li>
-                <b>20,000+</b> leads generated
-              </li>
+              {H.author.creds.map(([b, rest]) => (
+                <li key={b + rest}>
+                  {b && <b>{b}</b>}
+                  {rest}
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -506,13 +379,13 @@ export default function Home() {
       <section id="faq" aria-labelledby="faq-h" style={{ paddingTop: 0 }}>
         <div className="container faq-grid">
           <div className="faq-side">
-            <span className="eyebrow">FAQ</span>
-            <h2 id="faq-h">Questions sellers ask before their first order</h2>
+            <span className="eyebrow">{H.faq.eyebrow}</span>
+            <h2 id="faq-h">{H.faq.h2}</h2>
             <p className="updated">
               Answers reviewed <time dateTime={SITE.updated}>{SITE.updatedLabel}</time>
             </p>
             <Link className="btn btn-ghost" href="/faq/" style={{ alignSelf: "flex-start" }}>
-              See all 27 answers
+              See all {FAQ_COUNT} answers
             </Link>
           </div>
           <FaqList items={HOME_FAQ} />

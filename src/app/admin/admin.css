@@ -132,3 +132,8 @@
 @media (max-width:900px){.bk-shell{background:none}}
 .bk-card{overflow-x:auto}
 .bk a.bk-stat{color:var(--text)}
+.je-section{background:var(--paper)}
+.je-section>summary{font-size:16px;padding:14px 16px}
+.je-section>summary .je-open{font-size:12.5px;font-weight:600;color:var(--pink-deep)}
+.je-section[open]>summary .je-open{visibility:hidden}
+.je-section>.je-body{background:#fff;border-radius:0 0 12px 12px}

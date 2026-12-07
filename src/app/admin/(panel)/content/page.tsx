@@ -15,7 +15,7 @@ export default async function ContentIndex() {
   } catch (e) {
     error = errorMessage(e);
   }
-  const docs = (["prices", "settings", "home", "pricing", "faq"] as const).map((k) => [k, DOCS[k]] as const);
+  const docs = (["home", "prices", "pricing", "faq", "settings"] as const).map((k) => [k, DOCS[k]] as const);
   return (
     <>
       <div className="bk-top">
@@ -53,7 +53,7 @@ export default async function ContentIndex() {
         </table>
       </div>
       <p className="msg info" style={{ marginTop: 18 }}>
-        The homepage hero, File specs, About, Contact and legal pages are still edited in the code. Ask Claude to change them.
+        File specs, About, Contact and the legal pages are still edited in the code. Ask Claude to change them.
       </p>
     </>
   );

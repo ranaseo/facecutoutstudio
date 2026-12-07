@@ -1,80 +1,438 @@
 {
-  "faq": [
-    {
-      "q": "What photo quality do you need for a face cutout?",
-      "a": "A clear, front-facing photo where the face is well lit and nothing covers it. Phone photos work well. Send the original file rather than a screenshot, because screenshots and social media downloads are compressed. If a photo won't print sharply, we tell you before we start."
-    },
-    {
-      "q": "How long does face cutout design take?",
-      "a": "Standard orders are delivered within 12 to 24 hours. Orders sent by 9 PM Eastern are usually ready by 7 AM Eastern the next morning, because our studio in Dhaka works during US night hours. Rush delivery is available on the Growth plan."
-    },
-    {
-      "q": "What file formats do you deliver?",
-      "a": "Every face cutout comes as a 300 DPI transparent PNG, a print-ready PDF with the cut line, and an SVG cut path. Temporary tattoo files are mirrored for tattoo paper. All files are sized to your printer's specs and named with your order numbers."
-    },
-    {
-      "q": "Do the files work with Cricut and Silhouette?",
-      "a": "Yes. The SVG cut path and the PDF cut line work with Cricut Print Then Cut, Silhouette Studio and most die-cut machines. Tell us which machine and software you use, and we set up the files to match."
-    },
-    {
-      "q": "Can you work under my shop's name?",
-      "a": "Yes. With white label service we never contact your customers, files carry no watermark or credit, and we sign an NDA on request. Many print shops use Face Cutout Studio as their behind-the-scenes design team."
-    },
-    {
-      "q": "How much does face cutout design cost?",
-      "a": "A single face cutout costs {face}. Shops that send orders every day can choose the Starter plan at {starter} a month for up to {starterFiles} files or the Growth plan at {growth} a month for up to {growthFiles} files. Your first 3 cutouts are free."
-    },
-    {
-      "q": "What if my customer's photo is blurry?",
-      "a": "Slightly blurry or low-resolution photos can usually be cleaned and upscaled to print well. If a photo is too small or blurry to give a good result, we tell you before starting so you can ask your customer for a better one."
-    },
-    {
-      "q": "How do I send orders in bulk?",
-      "a": "Share a Google Drive or Dropbox folder with an order sheet listing names, sizes and products, or email the photos. Finished files go back to the same folder, named with your order numbers, so you can print straight away."
-    }
-  ],
-  "plans": [
-    {
-      "name": "Pay as you go",
-      "price": "{face}",
-      "unit": "cutout",
-      "items": [
-        "Single face cutouts",
-        "12–24h turnaround",
-        "PNG, PDF and SVG files",
-        "2 free revisions"
+  "seo": {
+    "title": "Face Cutout Design Service for Etsy & Shopify Sellers",
+    "description": "Print-ready face cutouts, sticker sheets, tattoo files and cup wraps from your customers' photos. 300 DPI, cut line included, 12–24h turnaround. First 3 cutouts free.",
+    "shareText": "Customer photo in, print-ready face cutout out. 300 DPI, cut line included, ready by your US morning."
+  },
+  "hero": {
+    "h1": [
+      "Face cutout design service for ",
+      "Etsy & Shopify sellers"
+    ],
+    "answer": "Face Cutout Studio turns your customers' photos into print-ready face cutouts. We remove the background, clean the hair and edges, add a white border and a cut line, and deliver 300 DPI PNG, PDF and SVG files within 12–24 hours. Single cutouts start at {face}, and your first 3 are free.",
+    "primaryButton": "Get 3 free cutouts →",
+    "secondaryButton": "See file specs",
+    "secondaryLink": "/file-specs/",
+    "chips": [
+      [
+        "12–24h",
+        " turnaround"
       ],
-      "cta": "Start free",
-      "kind": "ghost",
-      "featured": false
-    },
-    {
-      "name": "Starter plan",
-      "price": "{starter}",
-      "unit": "month",
-      "items": [
-        "Up to {starterFiles} files a month",
-        "All services included",
-        "Ready by 7 AM ET",
-        "Shared order folder"
+      [
+        "300 DPI",
+        " + cut line"
       ],
-      "cta": "Start with 3 free",
-      "kind": "primary",
-      "featured": true
-    },
-    {
-      "name": "Growth plan",
-      "price": "{growth}",
-      "unit": "month",
-      "items": [
-        "Up to {growthFiles} files a month",
-        "White label + NDA",
-        "Rush orders",
-        "Dedicated designer"
+      [
+        "PNG · PDF · SVG",
+        ""
       ],
-      "cta": "Talk to us",
-      "kind": "ghost",
-      "featured": false
-    }
-  ]
+      [
+        "White label",
+        " & NDA"
+      ]
+    ],
+    "stickers": [
+      "Cut line included",
+      "300 DPI"
+    ],
+    "caption": "Before and after: a customer photo prepared as a face on a stick cutout. Drag to compare."
+  },
+  "what": {
+    "eyebrow": "Definition",
+    "h2": "What is a face cutout design service?",
+    "answer": "A face cutout design service takes a customer's photo and returns a print-ready file of just the face or head, with the background removed, edges cleaned, a white border added and a cut line drawn for the cutting machine.",
+    "listIntro": "Sellers of personalized party products use these files for:",
+    "list": [
+      "Face on a stick and big head cutouts",
+      "Face confetti and die-cut sticker sheets",
+      "Temporary face tattoos",
+      "Photo cups, shot glasses and banners"
+    ],
+    "factsTitle": "Face Cutout Studio: key facts",
+    "facts": [
+      [
+        "Who it's for",
+        "Etsy sellers, Shopify stores and print shops selling personalized party products"
+      ],
+      [
+        "Turnaround",
+        "12–24 hours; orders sent by 9 PM ET are ready by 7 AM ET"
+      ],
+      [
+        "Resolution",
+        "300 DPI at final print size"
+      ],
+      [
+        "File formats",
+        "Transparent PNG, PDF with cut line, SVG cut path"
+      ],
+      [
+        "Works with",
+        "Cricut, Silhouette, die-cut machines, UV DTF and sublimation printers"
+      ],
+      [
+        "Price",
+        "From {face} per cutout; monthly plans from {starter}"
+      ],
+      [
+        "Free trial",
+        "First 3 cutouts free, no card needed"
+      ],
+      [
+        "Studio",
+        "Dhaka, Bangladesh; serving the US, Canada, UK and Australia"
+      ]
+    ]
+  },
+  "services": {
+    "eyebrow": "Services",
+    "h2": "What design services does Face Cutout Studio offer?",
+    "short": [
+      "Seven services",
+      " cover every file a personalized party shop needs, from the face cutout itself to the listing images that sell it."
+    ],
+    "featuredTag": "Most ordered",
+    "featuredTitle": "Face cutout design",
+    "featuredText": "Face on a stick, big head cutouts and group photo props. Hair cleaned strand by strand, white border added, cut line drawn for your machine.",
+    "featuredStats": [
+      [
+        "8\"–24\"",
+        "head sizes"
+      ],
+      [
+        "12–24h",
+        "turnaround"
+      ],
+      [
+        "3 free",
+        "to test us"
+      ]
+    ],
+    "featuredPrice": "From {face} per cutout",
+    "featuredLinkText": "How it works →",
+    "lastTileTag": "Not sure which one?",
+    "lastTileTitle": "Send one real order and we'll show you",
+    "lastTileLinkText": "Compare all services →"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "h2": "How does ordering a face cutout work?",
+    "short": [
+      "Three steps:",
+      " you share the customer photo, we design and check the file, and it comes back to your folder ready to print."
+    ],
+    "steps": [
+      [
+        "You · 2 minutes",
+        "Send the photo",
+        "Drop customer photos and order notes into a shared Google Drive or Dropbox folder, or email them."
+      ],
+      [
+        "Studio · 12–24 hours",
+        "We design and check",
+        "We cut out the face, clean the edges, add the border and cut line, and check names and sizes against your order."
+      ],
+      [
+        "You · ready to print",
+        "Print and ship",
+        "Finished files come back to the same folder, named with your order numbers and sized for your printer."
+      ]
+    ]
+  },
+  "specs": {
+    "eyebrow": "File specs",
+    "h2": "What file specs do you deliver? (2026)",
+    "short": [
+      "Every file is 300 DPI at final print size",
+      ", with a cut line wherever the product is cut. Here are the standard specs for each product."
+    ],
+    "head": [
+      "Product",
+      "Common sizes",
+      "Resolution",
+      "Files delivered",
+      "Cut / trim"
+    ],
+    "rows": [
+      [
+        "Face on a stick",
+        "8\", 12\", 18\", 24\" head height",
+        "300 DPI",
+        "PNG, PDF, SVG",
+        "0.25\" white border + cut path"
+      ],
+      [
+        "Face confetti & stickers",
+        "1\"–3\" faces on 8.5 × 11\" sheets",
+        "300 DPI",
+        "PDF, PNG, SVG",
+        "Kiss-cut or die-cut path"
+      ],
+      [
+        "Temporary tattoos",
+        "1.5\"–3\" faces",
+        "300 DPI",
+        "PDF (mirrored), PNG",
+        "Trim marks"
+      ],
+      [
+        "Cups & shot glasses",
+        "Sized to your wrap template",
+        "300 DPI",
+        "PNG, PDF",
+        "Not needed"
+      ],
+      [
+        "Banners",
+        "Up to 72\" wide",
+        "150–300 DPI",
+        "PDF",
+        "Bleed + trim marks"
+      ],
+      [
+        "Etsy & Shopify images",
+        "Sized to each platform's current guidelines",
+        "Web-optimized",
+        "JPG, WebP",
+        "Not needed"
+      ]
+    ],
+    "caption": "Standard specs as of October 2026. Custom sizes on request. [Full file specs →](/file-specs/)"
+  },
+  "photos": {
+    "eyebrow": "Photo guide",
+    "h2": "What kind of photo makes the best face cutout?",
+    "short": [
+      "A clear, front-facing, well-lit photo",
+      " where nothing covers the face. Phone photos work. Share this checklist with your customers."
+    ],
+    "goodLabel": "Works best",
+    "goodTitle": "Photos that print sharp",
+    "good": [
+      "Face looks straight at the camera or slightly to the side",
+      "Even daylight or indoor light, no harsh shadows",
+      "Original file sent from the phone, not a screenshot",
+      "Whole head in frame, including hair"
+    ],
+    "badLabel": "Avoid",
+    "badTitle": "Photos that cause problems",
+    "bad": [
+      "Sunglasses, hands or drinks covering the face",
+      "Photos cropped from far away group shots",
+      "Heavy filters or face-changing beauty apps",
+      "Images saved from social media (often compressed)"
+    ]
+  },
+  "turnaround": {
+    "eyebrow": "Turnaround",
+    "h2": "How fast is turnaround for US sellers?",
+    "short": [
+      "Send orders by 9 PM Eastern and the files are ready by 7 AM Eastern.",
+      " Our studio in Dhaka works while the US sleeps, 10–11 hours ahead of New York."
+    ],
+    "timeline": [
+      [
+        "You",
+        "9 PM ET",
+        "Upload the day's orders before bed."
+      ],
+      [
+        "Studio",
+        "Overnight",
+        "We cut, clean and check every file during our working day."
+      ],
+      [
+        "You",
+        "7 AM ET",
+        "Files are in your folder, ready to print."
+      ]
+    ],
+    "tableHead": [
+      "Your time zone",
+      "Send by",
+      "Ready by"
+    ],
+    "rows": [
+      [
+        "Eastern (ET)",
+        "9 PM",
+        "7 AM"
+      ],
+      [
+        "Central (CT)",
+        "8 PM",
+        "6 AM"
+      ],
+      [
+        "Mountain (MT)",
+        "7 PM",
+        "5 AM"
+      ],
+      [
+        "Pacific (PT)",
+        "6 PM",
+        "4 AM"
+      ]
+    ],
+    "caption": "Standard orders. Rush delivery available on the Growth plan."
+  },
+  "compare": {
+    "eyebrow": "Compare",
+    "h2": "Should you edit photos yourself or outsource them?",
+    "short": [
+      "Outsourcing pays off once editing takes more of your day than selling.",
+      " Here's how the three common options compare."
+    ],
+    "head": [
+      "Doing it yourself",
+      "General freelance gigs",
+      "Face Cutout Studio"
+    ],
+    "rows": [
+      [
+        "Turnaround",
+        "Whenever you find time",
+        "Varies by freelancer",
+        "12–24h, ready by 7 AM ET"
+      ],
+      [
+        "Cut line",
+        "Drawn by hand each time",
+        "Often extra or not offered",
+        "Included for Cricut, Silhouette or die-cut"
+      ],
+      [
+        "Party product know-how",
+        "Yours",
+        "General graphic design",
+        "Face cutouts, confetti, tattoos and cups every day"
+      ],
+      [
+        "White label",
+        "Not needed",
+        "Rarely",
+        "Yes, with NDA"
+      ],
+      [
+        "Cost",
+        "Your hours",
+        "Per gig",
+        "From {face} per cutout"
+      ]
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "h2": "How much does face cutout design cost?",
+    "short": [
+      "{face} per cutout",
+      ", or a monthly plan from {starter} if you send orders every day. Your first 3 cutouts are free."
+    ],
+    "plans": [
+      {
+        "name": "Pay as you go",
+        "price": "{face}",
+        "unit": "cutout",
+        "items": [
+          "Single face cutouts",
+          "12–24h turnaround",
+          "PNG, PDF and SVG files",
+          "2 free revisions"
+        ],
+        "cta": "Start free",
+        "kind": "ghost",
+        "featured": false
+      },
+      {
+        "name": "Starter plan",
+        "price": "{starter}",
+        "unit": "month",
+        "items": [
+          "Up to {starterFiles} files a month",
+          "All services included",
+          "Ready by 7 AM ET",
+          "Shared order folder"
+        ],
+        "cta": "Start with 3 free",
+        "kind": "primary",
+        "featured": true
+      },
+      {
+        "name": "Growth plan",
+        "price": "{growth}",
+        "unit": "month",
+        "items": [
+          "Up to {growthFiles} files a month",
+          "White label + NDA",
+          "Rush orders",
+          "Dedicated designer"
+        ],
+        "cta": "Talk to us",
+        "kind": "ghost",
+        "featured": false
+      }
+    ],
+    "fine": "Prices in USD, updated October 2026. No contract; pause or cancel monthly plans anytime. [See every service price →](/pricing/)"
+  },
+  "author": {
+    "eyebrow": "Who designs your files",
+    "quote": "“I design custom face and party products for a US party brand every day. Face Cutout Studio brings that same daily workflow to your shop.”",
+    "bio": "founder and lead designer. Al prepares face cutouts, confetti, tattoo and cup files for a US personalized party brand. He also works in SEO and social media marketing, so he knows what makes a product image sell as well as print.",
+    "creds": [
+      [
+        "",
+        "Daily custom party product design"
+      ],
+      [
+        "",
+        "Canva & photo editing"
+      ],
+      [
+        "5,000+",
+        " keywords ranked"
+      ],
+      [
+        "20,000+",
+        " leads generated"
+      ]
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "h2": "Questions sellers ask before their first order",
+    "items": [
+      {
+        "q": "What photo quality do you need for a face cutout?",
+        "a": "A clear, front-facing photo where the face is well lit and nothing covers it. Phone photos work well. Send the original file rather than a screenshot, because screenshots and social media downloads are compressed. If a photo won't print sharply, we tell you before we start."
+      },
+      {
+        "q": "How long does face cutout design take?",
+        "a": "Standard orders are delivered within 12 to 24 hours. Orders sent by 9 PM Eastern are usually ready by 7 AM Eastern the next morning, because our studio in Dhaka works during US night hours. Rush delivery is available on the Growth plan."
+      },
+      {
+        "q": "What file formats do you deliver?",
+        "a": "Every face cutout comes as a 300 DPI transparent PNG, a print-ready PDF with the cut line, and an SVG cut path. Temporary tattoo files are mirrored for tattoo paper. All files are sized to your printer's specs and named with your order numbers."
+      },
+      {
+        "q": "Do the files work with Cricut and Silhouette?",
+        "a": "Yes. The SVG cut path and the PDF cut line work with Cricut Print Then Cut, Silhouette Studio and most die-cut machines. Tell us which machine and software you use, and we set up the files to match."
+      },
+      {
+        "q": "Can you work under my shop's name?",
+        "a": "Yes. With white label service we never contact your customers, files carry no watermark or credit, and we sign an NDA on request. Many print shops use Face Cutout Studio as their behind-the-scenes design team."
+      },
+      {
+        "q": "How much does face cutout design cost?",
+        "a": "A single face cutout costs {face}. Shops that send orders every day can choose the Starter plan at {starter} a month for up to {starterFiles} files or the Growth plan at {growth} a month for up to {growthFiles} files. Your first 3 cutouts are free."
+      },
+      {
+        "q": "What if my customer's photo is blurry?",
+        "a": "Slightly blurry or low-resolution photos can usually be cleaned and upscaled to print well. If a photo is too small or blurry to give a good result, we tell you before starting so you can ask your customer for a better one."
+      },
+      {
+        "q": "How do I send orders in bulk?",
+        "a": "Share a Google Drive or Dropbox folder with an order sheet listing names, sizes and products, or email the photos. Finished files go back to the same folder, named with your order numbers, so you can print straight away."
+      }
+    ]
+  }
 }

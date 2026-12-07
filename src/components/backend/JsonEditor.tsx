@@ -58,6 +58,51 @@ const LABELS: Record<string, string> = {
   included: "What's included",
   text: "Text",
   faqGroups: "FAQ sections",
+  seo: "Google title and description",
+  shareText: "Text when shared on Facebook, WhatsApp…",
+  hero: "Top of the page (hero)",
+  primaryButton: "Main button text",
+  secondaryButton: "Second button text",
+  secondaryLink: "Second button link",
+  stickers: "Stickers on the before/after picture",
+  caption: "Caption under the picture or table",
+  what: "“What is…” section",
+  eyebrow: "Small label above the heading",
+  h2: "Heading (H2)",
+  short: "Line under the heading: bold part, rest",
+  listIntro: "Line before the list",
+  list: "List",
+  factsTitle: "Key facts box: title",
+  services: "Services section",
+  featuredTag: "Big tile: small tag",
+  featuredTitle: "Big tile: title",
+  featuredText: "Big tile: text",
+  featuredStats: "Big tile: numbers (big, small)",
+  featuredPrice: "Big tile: price line",
+  featuredLinkText: "Big tile: link text",
+  lastTileTag: "Last tile: small tag",
+  lastTileTitle: "Last tile: title",
+  lastTileLinkText: "Last tile: link text",
+  how: "How it works",
+  head: "Table: column headings",
+  photos: "Photo guide",
+  goodLabel: "Good box: small label",
+  goodTitle: "Good box: title",
+  good: "Good box: list",
+  badLabel: "Avoid box: small label",
+  badTitle: "Avoid box: title",
+  bad: "Avoid box: list",
+  turnaround: "Turnaround (dark section)",
+  timeline: "Timeline: who, when, text",
+  tableHead: "Table: column headings",
+  compare: "Compare table",
+  pricing: "Pricing section",
+  fine: "Small print under the plans",
+  author: "About the founder",
+  quote: "Quote",
+  bio: "Bio (after the founder's name)",
+  creds: "Badges: bold part, rest",
+  stepsHome: "Steps",
   face: "Face cutout ($ per face)",
   print: "Print-ready file ($ per file)",
   sticker: "Sticker & confetti sheet ($ per sheet)",
@@ -76,6 +121,9 @@ const LABELS: Record<string, string> = {
   homeFaqRoot: "Homepage",
 };
 
+/** Names for page sections (groups of fields) when they differ from the same key used as a list elsewhere. */
+const SECTION_LABELS: Record<string, string> = { specs: "File specs section", faq: "FAQ section", pricing: "Pricing section", services: "Services section" };
+
 const OPTIONS: Record<string, string[]> = {
   kind: ["primary", "ghost"],
   visual: ["stack", "sheet", "cup", "tags", "questions", "hub"],
@@ -86,7 +134,8 @@ const FIXED = new Set(["h1", "inclShort", "specsShort"]);
 /** Keys that can't be changed here (they are page addresses or anchors other code relies on). */
 const LOCKED = new Set(["slug", "id"]);
 const LIMITS: Record<string, number> = { title: 60, desc: 155 };
-const LONG = new Set(["answer", "defA", "a", "desc", "intro", "blurb", "customNote", "text", "specsCaption"]);
+const LONG = new Set(["answer", "defA", "a", "desc", "intro", "blurb", "customNote", "text", "specsCaption", "quote", "bio", "featuredText", "shareText", "fine", "caption", "description"]);
+const LIMITS_EXTRA: Record<string, number> = { description: 155 };
 
 function label(key: string) {
   if (LABELS[key]) return LABELS[key];
@@ -113,7 +162,7 @@ function summary(v: Json, i: number): string {
 }
 
 function Text({ k, value, onChange, labelText }: { k: string; value: string; onChange: (v: string) => void; labelText?: string }) {
-  const limit = LIMITS[k];
+  const limit = LIMITS[k] ?? LIMITS_EXTRA[k];
   const long = LONG.has(k) || value.length > 70 || value.includes("\n");
   const opts = OPTIONS[k];
   return (
@@ -128,7 +177,7 @@ function Text({ k, value, onChange, labelText }: { k: string; value: string; onC
       ) : LOCKED.has(k) ? (
         <input value={value} readOnly disabled />
       ) : long ? (
-        <textarea value={value} rows={Math.min(8, Math.max(2, Math.ceil(value.length / 90)))} onChange={(e) => onChange(e.target.value)} />
+        <textarea value={value} rows={Math.min(10, Math.max(2, Math.ceil(value.length / 65)))} onChange={(e) => onChange(e.target.value)} />
       ) : (
         <input value={value} onChange={(e) => onChange(e.target.value)} />
       )}
@@ -137,7 +186,7 @@ function Text({ k, value, onChange, labelText }: { k: string; value: string; onC
   );
 }
 
-function Field({ k, value, onChange, fixed }: { k: string; value: Json; onChange: (v: Json) => void; fixed?: boolean }) {
+function Field({ k, value, onChange, fixed, depth = 0, bare }: { k: string; value: Json; onChange: (v: Json) => void; fixed?: boolean; depth?: number; bare?: boolean }) {
   if (typeof value === "string") return <Text k={k} value={value} onChange={onChange} />;
   if (typeof value === "number")
     return (
@@ -154,14 +203,26 @@ function Field({ k, value, onChange, fixed }: { k: string; value: Json; onChange
       </label>
     );
   if (Array.isArray(value)) return <ArrayField k={k} value={value} onChange={onChange} fixed={fixed || FIXED.has(k)} />;
-  if (value && typeof value === "object")
-    return (
+  if (value && typeof value === "object") {
+    const inner = (
       <div className="je-obj">
         {Object.entries(value).map(([ck, cv]) => (
-          <Field key={ck} k={ck} value={cv} onChange={(nv) => onChange({ ...value, [ck]: nv })} />
+          <Field key={ck} k={ck} value={cv} depth={depth + 1} onChange={(nv) => onChange({ ...value, [ck]: nv })} />
         ))}
       </div>
     );
+    if (bare || depth === 0) return inner;
+    // A page section: collapsible, closed by default, so long pages stay easy to scan.
+    return (
+      <details className="je-item je-section">
+        <summary>
+          <span className="t">{SECTION_LABELS[k] ?? label(k)}</span>
+          <span className="je-open">Edit</span>
+        </summary>
+        <div className="je-body">{inner}</div>
+      </details>
+    );
+  }
   return null;
 }
 
@@ -230,7 +291,7 @@ function ArrayField({ k, value, onChange, fixed }: { k: string; value: Json[]; o
                 {tools(i)}
               </summary>
               <div className="je-body">
-                <Field k={k} value={x} onChange={(v) => set(i, v)} />
+                <Field k={k} value={x} bare onChange={(v) => set(i, v)} />
               </div>
             </details>
           ),

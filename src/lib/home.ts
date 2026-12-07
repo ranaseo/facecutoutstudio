@@ -17,8 +17,6 @@ export const SERVICES: ServiceSummary[] = fillDeep(
   servicesJson.map((s) => ({ slug: s.slug as ServiceSlug, nav: s.nav, tag: s.tag, blurb: s.blurb, from: s.from })),
 );
 
-/** Homepage FAQ. Answers may contain [label](/link) and price tokens; FaqList and faqLd handle both. */
-export const HOME_FAQ: { q: string; a: string }[] = homeJson.faq;
 
 export type PlanJson = {
   name: string;
@@ -31,4 +29,38 @@ export type PlanJson = {
   href?: string;
 };
 
-export const HOME_PLANS: PlanJson[] = fillDeep(homeJson.plans as PlanJson[]);
+type Pair = [string, string];
+type Triple = [string, string, string];
+
+/** All homepage text, edited in content/home.json. Price tokens are filled; [label](/link) is rendered by <Rich>. */
+export type HomeContent = {
+  seo: { title: string; description: string; shareText: string };
+  hero: { h1: Pair; answer: string; primaryButton: string; secondaryButton: string; secondaryLink: string; chips: Pair[]; stickers: string[]; caption: string };
+  what: { eyebrow: string; h2: string; answer: string; listIntro: string; list: string[]; factsTitle: string; facts: Pair[] };
+  services: {
+    eyebrow: string;
+    h2: string;
+    short: Pair;
+    featuredTag: string;
+    featuredTitle: string;
+    featuredText: string;
+    featuredStats: Pair[];
+    featuredPrice: string;
+    featuredLinkText: string;
+    lastTileTag: string;
+    lastTileTitle: string;
+    lastTileLinkText: string;
+  };
+  how: { eyebrow: string; h2: string; short: Pair; steps: Triple[] };
+  specs: { eyebrow: string; h2: string; short: Pair; head: string[]; rows: string[][]; caption: string };
+  photos: { eyebrow: string; h2: string; short: Pair; goodLabel: string; goodTitle: string; good: string[]; badLabel: string; badTitle: string; bad: string[] };
+  turnaround: { eyebrow: string; h2: string; short: Pair; timeline: Triple[]; tableHead: string[]; rows: string[][]; caption: string };
+  compare: { eyebrow: string; h2: string; short: Pair; head: string[]; rows: string[][] };
+  pricing: { eyebrow: string; h2: string; short: Pair; plans: PlanJson[]; fine: string };
+  author: { eyebrow: string; quote: string; bio: string; creds: Pair[] };
+  faq: { eyebrow: string; h2: string; items: { q: string; a: string }[] };
+};
+
+export const HOME: HomeContent = fillDeep(homeJson as unknown as HomeContent);
+export const HOME_FAQ = HOME.faq.items;
+export const HOME_PLANS: PlanJson[] = HOME.pricing.plans;
