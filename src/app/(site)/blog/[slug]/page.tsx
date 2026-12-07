@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   if (!p) return {};
   const path = `/blog/${p.slug}/`;
   return {
-    title: p.title,
+    // Long titles go out without the brand suffix so Google shows them whole.
+    title: p.title.length > 40 ? { absolute: p.title } : p.title,
     description: p.description,
     alternates: { canonical: path },
     openGraph: {

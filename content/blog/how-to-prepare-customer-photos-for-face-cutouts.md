@@ -1,5 +1,5 @@
 ---
-title: "How to Get Print-Ready Photos From Customers for Face Cutouts"
+title: "How to Get Print-Ready Customer Photos for Face Cutouts"
 description: "What to ask customers for so face cutouts, stickers and tattoos print sharp: original files, light, angle, size, and a message you can copy into your listing."
 date: "2026-12-07"
 updated: "2026-12-07"
