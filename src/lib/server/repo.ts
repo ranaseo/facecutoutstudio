@@ -36,6 +36,10 @@ async function gh(url: string, init?: RequestInit) {
     },
     cache: "no-store",
   });
+  if (res.status === 401) throw new RepoError("The GitHub token in Vercel (GITHUB_TOKEN) is wrong or has expired. Make a new one and update it in Vercel.");
+  if (res.status === 403 && (init?.method ?? "GET") !== "GET") {
+    throw new RepoError("The GitHub token can read but not save. In GitHub, give the token “Contents: Read and write” for ranaseo/facecutoutstudio.");
+  }
   return res;
 }
 
