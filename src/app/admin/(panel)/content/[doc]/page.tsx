@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/server/auth";
 import { DOCS, errorMessage, isDoc, loadDoc } from "@/lib/server/content-admin";
 import { JsonEditor } from "@/components/backend/JsonEditor";
 import { TokenHelp } from "@/components/backend/TokenHelp";
-import { saveDocAction } from "../actions";
+import { saveDocAction, uploadSiteImage } from "../actions";
 
 export const metadata: Metadata = { title: "Edit content" };
 
@@ -43,7 +43,7 @@ export default async function EditDoc({ params }: { params: Promise<{ doc: strin
         <div className={showTokens ? "bk-two" : undefined}>
           <div className="bk-card">
             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-            <JsonEditor initial={loaded.data as any} action={saveDocAction} hidden={{ doc, sha: loaded.sha ?? "" }} rootKey={ROOT_KEY[doc]} />
+            <JsonEditor initial={loaded.data as any} action={saveDocAction} hidden={{ doc, sha: loaded.sha ?? "" }} rootKey={ROOT_KEY[doc]} uploadImage={uploadSiteImage} />
           </div>
           {showTokens && (
             <div style={{ position: "sticky", top: 20 }}>

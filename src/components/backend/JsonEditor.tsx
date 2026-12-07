@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { createContext, useActionState, useContext, useState } from "react";
 
 type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
 export type SaveResult = { ok: boolean; message: string } | null;
@@ -103,6 +103,13 @@ const LABELS: Record<string, string> = {
   bio: "Bio (after the founder's name)",
   creds: "Badges: bold part, rest",
   stepsHome: "Steps",
+  onThisPage: "“On this page” bar labels",
+  beforeImage: "Before photo (the customer's original)",
+  afterImage: "After photo (the finished cutout)",
+  beforeAlt: "Before photo description (alt text)",
+  afterAlt: "After photo description (alt text)",
+  photo: "Founder photo",
+  photoAlt: "Founder photo description (alt text)",
   face: "Face cutout ($ per face)",
   print: "Print-ready file ($ per file)",
   sticker: "Sticker & confetti sheet ($ per sheet)",
@@ -161,6 +168,81 @@ function summary(v: Json, i: number): string {
   return `Item ${i + 1}`;
 }
 
+type Uploader = (fd: FormData) => Promise<{ ok: boolean; path?: string; message?: string }>;
+const UploadContext = createContext<Uploader | null>(null);
+
+/** Fields that hold an image path, with the shape the image should have. */
+const IMAGE_FIELDS: Record<string, string> = {
+  beforeImage: "Portrait, about 1000 × 1100 px. Upload both photos to replace the drawing.",
+  afterImage: "Same size and framing as the before photo.",
+  photo: "Portrait 4:5, about 800 × 1000 px.",
+};
+
+function ImageField({ k, value, onChange }: { k: string; value: string; onChange: (v: string) => void }) {
+  const upload = useContext(UploadContext);
+  const [preview, setPreview] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const src = preview || value;
+  return (
+    <div className="fld">
+      <span>{label(k)}</span>
+      <div className="img-field">
+        {src ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={src} alt="" />
+        ) : (
+          <div className="img-empty">No photo</div>
+        )}
+        <div className="f" style={{ gap: 8 }}>
+          <small>{IMAGE_FIELDS[k]} JPG, PNG or WebP, under 3 MB.</small>
+          {upload && (
+            <label className="btn btn-ghost btn-sm" style={{ alignSelf: "flex-start", cursor: "pointer" }}>
+              {busy ? "Uploading…" : value ? "Replace photo" : "Upload photo"}
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+                disabled={busy}
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  if (!file) return;
+                  setError("");
+                  setBusy(true);
+                  const fd = new FormData();
+                  fd.set("file", file);
+                  fd.set("field", k);
+                  const r = await upload(fd).catch(() => ({ ok: false, message: "Upload failed." }) as const);
+                  setBusy(false);
+                  if (r.ok && "path" in r && r.path) {
+                    setPreview(URL.createObjectURL(file));
+                    onChange(r.path);
+                  } else setError(("message" in r && r.message) || "Upload failed.");
+                }}
+              />
+            </label>
+          )}
+          {value && (
+            <button
+              type="button"
+              className="je-add"
+              onClick={() => {
+                setPreview("");
+                onChange("");
+              }}
+            >
+              Remove photo
+            </button>
+          )}
+          {error && <small style={{ color: "#9B1C1C" }}>{error}</small>}
+          {preview && <small style={{ color: "#17663A" }}>Uploaded. Click “Save changes” to put it on the site.</small>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Text({ k, value, onChange, labelText }: { k: string; value: string; onChange: (v: string) => void; labelText?: string }) {
   const limit = LIMITS[k] ?? LIMITS_EXTRA[k];
   const long = LONG.has(k) || value.length > 70 || value.includes("\n");
@@ -187,7 +269,7 @@ function Text({ k, value, onChange, labelText }: { k: string; value: string; onC
 }
 
 function Field({ k, value, onChange, fixed, depth = 0, bare }: { k: string; value: Json; onChange: (v: Json) => void; fixed?: boolean; depth?: number; bare?: boolean }) {
-  if (typeof value === "string") return <Text k={k} value={value} onChange={onChange} />;
+  if (typeof value === "string") return k in IMAGE_FIELDS ? <ImageField k={k} value={value} onChange={onChange} /> : <Text k={k} value={value} onChange={onChange} />;
   if (typeof value === "number")
     return (
       <label className="fld">
@@ -315,8 +397,11 @@ export function JsonEditor({
   action,
   hidden,
   rootKey = "root",
+  uploadImage,
 }: {
   rootKey?: string;
+  /** Server action that stores an uploaded image and returns its path (enables photo fields). */
+  uploadImage?: Uploader;
   initial: Json;
   action: (prev: SaveResult, fd: FormData) => Promise<SaveResult>;
   hidden?: Record<string, string>;
@@ -327,7 +412,9 @@ export function JsonEditor({
     <form action={formAction} className="je">
       {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       <input type="hidden" name="json" value={JSON.stringify(value)} />
-      <Field k={rootKey} value={value} onChange={setValue} />
+      <UploadContext value={uploadImage ?? null}>
+        <Field k={rootKey} value={value} onChange={setValue} />
+      </UploadContext>
       <div className="sticky-save">
         <div className="f-actions">
           <button className="btn btn-primary" disabled={pending}>

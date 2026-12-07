@@ -3,6 +3,7 @@
 import { requireAdmin } from "@/lib/server/auth";
 import { commitDoc, errorMessage, isDoc, loadDoc, sameShape, savedMessage } from "@/lib/server/content-admin";
 import type { SaveResult } from "@/components/backend/JsonEditor";
+import { ImageError, saveRepoImage } from "@/lib/server/images";
 
 /** Save a whole content document from the generic editor. */
 export async function saveDocAction(_: SaveResult, fd: FormData): Promise<SaveResult> {
@@ -56,5 +57,21 @@ export async function saveServiceAction(_: SaveResult, fd: FormData): Promise<Sa
     return { ok: true, message: savedMessage() };
   } catch (e) {
     return { ok: false, message: errorMessage(e) };
+  }
+}
+
+export type ImageUpload = { ok: boolean; path?: string; message?: string };
+
+/** Upload an image for a content field (founder photo, before/after). Returns its public path to put in the field. */
+export async function uploadSiteImage(fd: FormData): Promise<ImageUpload> {
+  await requireAdmin();
+  const file = fd.get("file");
+  const field = String(fd.get("field") ?? "image");
+  if (!(file instanceof File) || file.size === 0) return { ok: false, message: "Choose an image first." };
+  try {
+    const path = await saveRepoImage("site", field, file);
+    return { ok: true, path };
+  } catch (e) {
+    return { ok: false, message: e instanceof ImageError ? e.message : errorMessage(e) };
   }
 }

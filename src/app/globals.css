@@ -372,3 +372,5 @@ table.data caption a,table.data td a,table.data th a{color:var(--pink-deep);font
 .contact-card .msg.ok{background:#E3F6EA;color:#17663A}
 .free-form button[disabled]{opacity:.55;cursor:not-allowed}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.portrait-photo{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:var(--paper);box-shadow:0 30px 60px -26px rgba(24,21,29,.35)}
+@media (max-width:700px){.author .portrait-photo{max-width:260px}}

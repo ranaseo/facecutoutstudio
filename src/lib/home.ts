@@ -35,7 +35,23 @@ type Triple = [string, string, string];
 /** All homepage text, edited in content/home.json. Price tokens are filled; [label](/link) is rendered by <Rich>. */
 export type HomeContent = {
   seo: { title: string; description: string; shareText: string };
-  hero: { h1: Pair; answer: string; primaryButton: string; secondaryButton: string; secondaryLink: string; chips: Pair[]; stickers: string[]; caption: string };
+  hero: {
+    h1: Pair;
+    answer: string;
+    primaryButton: string;
+    secondaryButton: string;
+    secondaryLink: string;
+    chips: Pair[];
+    stickers: string[];
+    caption: string;
+    /** Real before/after photos; when both are empty the drawn illustration is shown. */
+    beforeImage: string;
+    beforeAlt: string;
+    afterImage: string;
+    afterAlt: string;
+  };
+  /** Labels for the "On this page" bar, keyed by section anchor. */
+  onThisPage: Record<string, string>;
   what: { eyebrow: string; h2: string; answer: string; listIntro: string; list: string[]; factsTitle: string; facts: Pair[] };
   services: {
     eyebrow: string;
@@ -57,7 +73,7 @@ export type HomeContent = {
   turnaround: { eyebrow: string; h2: string; short: Pair; timeline: Triple[]; tableHead: string[]; rows: string[][]; caption: string };
   compare: { eyebrow: string; h2: string; short: Pair; head: string[]; rows: string[][] };
   pricing: { eyebrow: string; h2: string; short: Pair; plans: PlanJson[]; fine: string };
-  author: { eyebrow: string; quote: string; bio: string; creds: Pair[] };
+  author: { eyebrow: string; quote: string; bio: string; creds: Pair[]; photo: string; photoAlt: string };
   faq: { eyebrow: string; h2: string; items: { q: string; a: string }[] };
 };
 

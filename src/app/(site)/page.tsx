@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BeforeAfter } from "@/components/BeforeAfter";
+import { FounderPhoto } from "@/components/FounderPhoto";
 import { Toc } from "@/components/Toc";
 import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { CutLine, DataTable, FaqList, JsonLd, KeyFacts, Plan, SectionHead } from "@/components/ui";
@@ -105,16 +106,7 @@ const ld = graph([
   faqLd(HOME_FAQ),
 ]);
 
-const TOC: [string, string][] = [
-  ["what", "What it is"],
-  ["services", "Services"],
-  ["how", "How it works"],
-  ["specs", "File specs"],
-  ["photos", "Photo guide"],
-  ["turnaround", "Turnaround"],
-  ["pricing", "Pricing"],
-  ["faq", "FAQ"],
-];
+const TOC = Object.entries(H.onThisPage) as [string, string][];
 
 /** A [bold lead, rest] pair from content, as used under section headings. */
 function Short({ p }: { p: [string, string] }) {
@@ -162,7 +154,7 @@ export default function Home() {
 
           <figure className="hero-fig" style={{ margin: 0 }}>
             <div className="ba-wrap">
-              <BeforeAfter />
+              <BeforeAfter before={H.hero.beforeImage} after={H.hero.afterImage} beforeAlt={H.hero.beforeAlt} afterAlt={H.hero.afterAlt} />
               {H.hero.stickers[0] && <span className="sticker">{H.hero.stickers[0]}</span>}
               {H.hero.stickers[1] && <span className="sticker two">{H.hero.stickers[1]}</span>}
             </div>
@@ -349,11 +341,7 @@ export default function Home() {
       {/* AUTHOR */}
       <section id="author" aria-labelledby="author-h">
         <div className="container author">
-          <div className="portrait" role="img" aria-label="Founder photo placeholder">
-            Founder photo
-            <br />
-            (4:5, real photo)
-          </div>
+          <FounderPhoto src={H.author.photo} alt={H.author.photoAlt} />
           <div className="author-copy">
             <span className="eyebrow">{H.author.eyebrow}</span>
             <h2 id="author-h" className="sr">

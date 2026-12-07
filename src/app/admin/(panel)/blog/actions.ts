@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/server/auth";
 import { deletePost, loadPost, saveCover, savePost } from "@/lib/server/blog-admin";
 import { errorMessage, savedMessage } from "@/lib/server/content-admin";
+import { ImageError } from "@/lib/server/images";
 import { isSlug, type Post } from "@/lib/post-format";
 import type { SaveResult } from "@/components/backend/JsonEditor";
 
@@ -42,7 +43,7 @@ export async function savePostAction(_: SaveResult, fd: FormData): Promise<SaveR
     };
     await savePost(post, existing?.sha ?? null, isNew);
   } catch (e) {
-    return { ok: false, message: e instanceof Error && e.message.startsWith("Cover") ? e.message : errorMessage(e) };
+    return { ok: false, message: e instanceof ImageError ? e.message : errorMessage(e) };
   }
   if (isNew) redirect(`/admin/blog/${slug}/?saved=1`);
   return { ok: true, message: savedMessage() };

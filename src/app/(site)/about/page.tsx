@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { FounderPhoto } from "@/components/FounderPhoto";
+import { HOME } from "@/lib/home";
 import { VisualStack } from "@/components/Visuals";
 import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { CutLine, JsonLd, KeyFacts, SectionHead } from "@/components/ui";
@@ -89,11 +91,7 @@ export default function AboutPage() {
 
       <section id="founder" aria-labelledby="founder-h">
         <div className="container author">
-          <div className="portrait" role="img" aria-label="Founder photo placeholder">
-            Founder photo
-            <br />
-            (4:5, real photo)
-          </div>
+          <FounderPhoto src={HOME.author.photo} alt={HOME.author.photoAlt} />
           <div className="author-copy">
             <span className="eyebrow">Founder</span>
             <h2 id="founder-h">Who is behind Face Cutout Studio?</h2>

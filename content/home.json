@@ -35,7 +35,21 @@
       "Cut line included",
       "300 DPI"
     ],
-    "caption": "Before and after: a customer photo prepared as a face on a stick cutout. Drag to compare."
+    "caption": "Before and after: a customer photo prepared as a face on a stick cutout. Drag to compare.",
+    "beforeImage": "",
+    "beforeAlt": "",
+    "afterImage": "",
+    "afterAlt": ""
+  },
+  "onThisPage": {
+    "what": "What it is",
+    "services": "Services",
+    "how": "How it works",
+    "specs": "File specs",
+    "photos": "Photo guide",
+    "turnaround": "Turnaround",
+    "pricing": "Pricing",
+    "faq": "FAQ"
   },
   "what": {
     "eyebrow": "Definition",
@@ -395,7 +409,9 @@
         "20,000+",
         " leads generated"
       ]
-    ]
+    ],
+    "photo": "",
+    "photoAlt": "Al Rubel Rana, founder of Face Cutout Studio"
   },
   "faq": {
     "eyebrow": "FAQ",

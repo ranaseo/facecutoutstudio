@@ -137,3 +137,7 @@
 .je-section>summary .je-open{font-size:12.5px;font-weight:600;color:var(--pink-deep)}
 .je-section[open]>summary .je-open{visibility:hidden}
 .je-section>.je-body{background:#fff;border-radius:0 0 12px 12px}
+.img-field{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:start}
+.img-field img,.img-field .img-empty{width:140px;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
+.img-field .img-empty{display:grid;place-items:center;font-size:13px;color:var(--muted)}
+.img-field small{color:var(--muted);font-size:12.5px}

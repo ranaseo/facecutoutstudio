@@ -1,6 +1,7 @@
 import "server-only";
 import { deleteRepoFile, listRepoDir, readRepoFile, writeRepoFile } from "./repo";
 import { parsePost, serializePost, type Post } from "../post-format";
+import { saveRepoImage } from "./images";
 
 const DIR = "content/blog";
 
@@ -26,10 +27,5 @@ export async function deletePost(slug: string) {
 
 /** Commit a cover image to public/uploads/blog and return its public path. */
 export async function saveCover(slug: string, file: File): Promise<string> {
-  const ext = ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" } as Record<string, string>)[file.type];
-  if (!ext) throw new Error("Cover must be a JPG, PNG or WebP image.");
-  if (file.size > 3 * 1024 * 1024) throw new Error("Cover image must be under 3 MB.");
-  const name = `${slug}-${Date.now().toString(36)}.${ext}`;
-  await writeRepoFile(`public/uploads/blog/${name}`, Buffer.from(await file.arrayBuffer()), `Admin: cover image for ${slug}`);
-  return `/uploads/blog/${name}`;
+  return saveRepoImage("blog", slug, file);
 }
