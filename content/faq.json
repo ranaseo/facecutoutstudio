@@ -99,7 +99,7 @@
       },
       {
         "q": "Which cutting machines do the files work with?",
-        "a": "Cricut users usually want the PNG for Print Then Cut, or the SVG if they cut plain vinyl. Silhouette Studio opens the PDF and reads its cut line. For a commercial die cutter we send the path as a separate layer. Name your machine when you order and the file arrives set up for it."
+        "a": "Cricut users usually want the transparent PNG for Print Then Cut, or the SVG when they cut plain vinyl. On Silhouette, the free Basic Edition of Silhouette Studio does not open SVG or PDF files, so tell us which edition you have and we send a format it opens, such as DXF. Name your machine when you order and the files arrive set up for it."
       },
       {
         "q": "Can you use my own print template?",
