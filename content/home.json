@@ -431,7 +431,7 @@
       },
       {
         "q": "Do the files work with Cricut and Silhouette?",
-        "a": "Yes. The SVG cut path and the PDF cut line work with Cricut Print Then Cut, Silhouette Studio and most die-cut machines. Tell us which machine and software you use, and we set up the files to match."
+        "a": "Yes. Cricut Design Space takes the PNG for Print Then Cut and the SVG for cut-only projects. Silhouette Studio Designer Edition opens the SVG and the PDF cut line; for the free Basic Edition we send a DXF instead. Tell us which machine and software you use, and we set up the files to match."
       },
       {
         "q": "Can you work under my shop's name?",
