@@ -53,6 +53,6 @@ Sometimes the only photo of a person is an old print or a group shot. In that ca
 1. Ask whether anyone else in the family has the original file.
 2. For printed photos, ask them to scan it, or photograph it flat in daylight without flash.
 3. For group photos, ask for the original; a face can be cut out of a group shot if it is large enough.
-4. Offer a smaller product, such as stickers instead of a 24 inch big head, if the photo can't support the larger size.
+4. Offer a smaller product, such as [face stickers or confetti](/custom-face-sticker-design/) instead of a 24 inch big head, if the photo can't support the larger size.
 
 Face Cutout Studio checks every photo before designing and tells you if it won't print well at the size ordered. [Send 3 real customer photos](/#free) and get 3 print-ready files free, or see the [file specs](/file-specs/) for exact sizes.

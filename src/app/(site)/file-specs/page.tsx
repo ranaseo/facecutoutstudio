@@ -41,7 +41,7 @@ const FAQ = [
   { q: "Should print files be RGB or CMYK?", a: "Most desktop printers, DTF and sublimation workflows expect RGB files. Offset printing and some print shops ask for CMYK. We deliver RGB by default and convert to CMYK when your printer asks for it." },
   { q: "Which file format does Cricut need?", a: "Cricut Design Space works best with a PNG for Print Then Cut and an SVG for cut-only projects. Our face cutouts come with both, plus a PDF with the cut line for print shops." },
   { q: "What is the maximum size for Cricut Print Then Cut?", a: "Cricut lists the maximum Print Then Cut image size as 9.25 by 6.75 inches. Larger face cutouts, such as 12 inch face on a stick heads, need a print shop or a large-format printer." },
-  { q: "Why does my print look blurry?", a: "Blurry prints usually come from a small or compressed source photo stretched to a large size. Ask customers for the original photo from their phone, not a screenshot, and keep files at 300 DPI at print size." },
+  { q: "Why does my print look blurry?", a: "Blurry prints usually come from a small or compressed source photo stretched to a large size. Ask customers for the original photo from their phone, not a screenshot, and keep files at 300 DPI at print size. Our guide on [what photo to ask your buyer for](/blog/how-to-prepare-customer-photos-for-face-cutouts/) covers how to avoid that at the order stage." },
 ];
 
 const crumbs = [
