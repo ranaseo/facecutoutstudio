@@ -99,7 +99,7 @@
       },
       {
         "q": "Which cutting machines do the files work with?",
-        "a": "The SVG cut path and the PDF cut line work with Cricut Print Then Cut, Silhouette Studio and most die-cut machines. Tell us your machine and we set up the file for it."
+        "a": "Cricut users usually want the PNG for Print Then Cut, or the SVG if they cut plain vinyl. Silhouette Studio opens the PDF and reads its cut line. For a commercial die cutter we send the path as a separate layer. Name your machine when you order and the file arrives set up for it."
       },
       {
         "q": "Can you use my own print template?",
@@ -149,7 +149,7 @@
       },
       {
         "q": "Will my customers know I use a design service?",
-        "a": "No. We never contact your customers, and files carry no watermark, credit or studio name. You deliver everything under your own shop name."
+        "a": "No. Your buyers only ever deal with you. The files have no logo, watermark or studio name on them, so they go out under your shop's name."
       },
       {
         "q": "Do you sign an NDA?",

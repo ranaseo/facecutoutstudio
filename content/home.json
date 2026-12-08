@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Face Cutout Design Service for Etsy & Shopify Sellers",
-    "description": "Print-ready face cutouts, sticker sheets, tattoo files and cup wraps from your customers' photos. 300 DPI, cut line included, 12–24h turnaround. First 3 cutouts free.",
+    "description": "Print-ready face cutouts, sticker sheets and tattoo files made from your customers' photos. 300 DPI, cut line included, ready in 12–24h. 3 free to start.",
     "shareText": "Customer photo in, print-ready face cutout out. 300 DPI, cut line included, ready by your US morning."
   },
   "hero": {
@@ -36,10 +36,10 @@
       "300 DPI"
     ],
     "caption": "Before and after: a customer photo prepared as a face on a stick cutout. Drag to compare.",
-    "beforeImage": "/uploads/site/beforeimage-mxeawhdg.jpg",
-    "beforeAlt": "",
-    "afterImage": "/uploads/site/afterimage-mxeawmo0.jpg",
-    "afterAlt": ""
+    "beforeImage": "/uploads/site/face-cutout-before-customer-photo.jpg",
+    "beforeAlt": "Customer photo before editing: smiling man in a plaid shirt standing in front of a grey wall and a plant",
+    "afterImage": "/uploads/site/face-cutout-after-print-ready.jpg",
+    "afterAlt": "Same photo after editing: the man's head cut out on white with clean hair edges, ready to print as a face on a stick"
   },
   "onThisPage": {
     "what": "What it is",
@@ -391,7 +391,7 @@
   "author": {
     "eyebrow": "Who designs your files",
     "quote": "“I design custom face and party products for a US party brand every day. Face Cutout Studio brings that same daily workflow to your shop.”",
-    "bio": "founder and lead designer. Al prepares face cutouts, confetti, tattoo and cup files for a US personalized party brand. He also works in SEO and social media marketing, so he knows what makes a product image sell as well as print.",
+    "bio": "founder and lead designer. On a normal working day Al prepares cutout, confetti, tattoo and cup files for a personalized party brand in the US. His other job, SEO and social media marketing, means he also checks how a product photo will look in Etsy search, not only how it will print. [More about the studio](/about/).",
     "creds": [
       [
         "",

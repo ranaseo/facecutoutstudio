@@ -6,14 +6,14 @@ import { HOME } from "@/lib/home";
 import { VisualStack } from "@/components/Visuals";
 import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { CutLine, JsonLd, KeyFacts, SectionHead } from "@/components/ui";
-import { SITE, breadcrumbLd, graph, webPageLd } from "@/lib/site";
+import { SITE, breadcrumbLd, graph, webPageLd, OG_BASE } from "@/lib/site";
 
 const PATH = "/about/";
-const TITLE = "About Us";
+const TITLE = "About Us and Founder Al Rubel Rana";
 const DESC =
   "Face Cutout Studio is a design studio in Dhaka, Bangladesh, founded by Al Rubel Rana. We prepare print-ready face cutouts and party files for sellers.";
 
-export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: PATH }, openGraph: { title: TITLE, description: DESC, url: PATH } };
+export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: PATH }, openGraph: { ...OG_BASE, title: TITLE, description: DESC, url: PATH } };
 
 const crumbs = [
   { name: "Home", href: "/" },

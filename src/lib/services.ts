@@ -35,6 +35,8 @@ export type ServiceData = {
   inclShort: [string, string]; // bold lead, rest
   incl: [string, string][];
   steps: [string, string, string][]; // label, title, text
+  howH2: string;
+  howShort: [string, string];
   specsH2: string;
   specsShort: [string, string];
   specsHead: string[];
@@ -42,6 +44,7 @@ export type ServiceData = {
   specsCaption: string;
   plans: PlanData[];
   offers: Offer[];
+  faqH2: string;
   faq: { q: string; a: string }[];
   related: ServiceSlug[];
 };

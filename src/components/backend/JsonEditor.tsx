@@ -25,6 +25,9 @@ const LABELS: Record<string, string> = {
   facts: "Key facts: label, value",
   inclH2: "What's included: heading",
   inclShort: "What's included: bold lead, rest",
+  howH2: "How it works: heading",
+  howShort: "How it works: bold lead, rest",
+  faqH2: "FAQ: heading",
   incl: "What's included: title, text",
   steps: "How it works: label, title, text",
   specsH2: "Specs: heading",
@@ -137,7 +140,7 @@ const OPTIONS: Record<string, string[]> = {
 };
 
 /** Keys whose value is a fixed-size pair or triple. */
-const FIXED = new Set(["h1", "inclShort", "specsShort"]);
+const FIXED = new Set(["h1", "inclShort", "specsShort", "howShort"]);
 /** Keys that can't be changed here (they are page addresses or anchors other code relies on). */
 const LOCKED = new Set(["slug", "id"]);
 const LIMITS: Record<string, number> = { title: 60, desc: 155 };

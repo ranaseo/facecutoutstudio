@@ -6,7 +6,7 @@ import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { getPost, getPosts, renderMarkdown } from "@/lib/blog";
 import { readingMinutes } from "@/lib/post-format";
 import { dateLabel } from "@/lib/content";
-import { SITE, abs, breadcrumbLd, graph } from "@/lib/site";
+import { SITE, abs, breadcrumbLd, graph, OG_BASE } from "@/lib/site";
 
 export function generateStaticParams() {
   const posts = getPosts().map((p) => ({ slug: p.slug }));
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     title: p.title.length > 40 ? { absolute: p.title } : p.title,
     description: p.description,
     alternates: { canonical: path },
-    openGraph: {
+    openGraph: { ...OG_BASE,
       type: "article",
       title: p.title,
       description: p.description,

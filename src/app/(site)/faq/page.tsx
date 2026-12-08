@@ -7,7 +7,7 @@ import { Toc } from "@/components/Toc";
 import { CutLine, FaqList, JsonLd } from "@/components/ui";
 import { FAQ_COUNT, FAQ_GROUPS } from "@/lib/faq";
 import { fill } from "@/lib/content";
-import { SITE, breadcrumbLd, faqLd, graph, webPageLd } from "@/lib/site";
+import { SITE, breadcrumbLd, faqLd, graph, webPageLd, OG_BASE } from "@/lib/site";
 
 const PATH = "/faq/";
 const TITLE = "Face Cutout & Print File Design FAQ";
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESC, url: PATH },
+  openGraph: { ...OG_BASE, title: TITLE, description: DESC, url: PATH },
 };
 
 const crumbs = [

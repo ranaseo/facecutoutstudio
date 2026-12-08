@@ -111,6 +111,11 @@
         "Download the finished file, named by order number, and send it to your printer."
       ]
     ],
+    "howH2": "How do you turn an order into a print-ready file?",
+    "howShort": [
+      "You send the photo and your template,",
+      " we size and check the design, and the file lands in your folder under the order number."
+    ],
     "specsH2": "Which file format does each print method need?",
     "specsShort": [
       "PNG for DTF, sublimation and Print Then Cut; PDF for print shops; SVG for cut-only machines.",
@@ -156,7 +161,7 @@
       [
         "Cut-only vinyl",
         "SVG, DXF on request",
-        "—",
+        "Not needed",
         "Single closed path"
       ]
     ],
@@ -203,6 +208,7 @@
         "unit": "month"
       }
     ],
+    "faqH2": "Print-ready file questions from Etsy sellers",
     "faq": [
       {
         "q": "What does print-ready mean?",
@@ -319,7 +325,7 @@
       ],
       [
         "Up to 3 faces per sheet",
-        "Mix up to 3 different faces on one sheet for group orders."
+        "Birthday kid, mum and dad on the same sheet: we mix up to three faces for group orders."
       ],
       [
         "Sheet layout",
@@ -342,6 +348,11 @@
         "Print and cut",
         "Print the sheet and load the cut file into your machine."
       ]
+    ],
+    "howH2": "How is a face sticker sheet made?",
+    "howShort": [
+      "Send the photos and the sheet size.",
+      " We cut out each face, lay out the sheet and add the cut path your machine reads."
     ],
     "specsH2": "How many faces fit on a sticker sheet?",
     "specsShort": [
@@ -423,6 +434,7 @@
         "unit": "month"
       }
     ],
+    "faqH2": "Face sticker and confetti questions",
     "faq": [
       {
         "q": "What is face confetti?",
@@ -538,8 +550,8 @@
         "Add a heart, banner, name or date around the face at no extra cost."
       ],
       [
-        "Up to 3 faces per sheet",
-        "Mix up to 3 different faces on one sheet for group orders."
+        "Group sheets",
+        "Up to three people on one sheet, sized so nobody's face ends up smaller than the others."
       ],
       [
         "Sheet layout",
@@ -562,6 +574,11 @@
         "Print and apply",
         "Print on tattoo paper, add the adhesive sheet and cut."
       ]
+    ],
+    "howH2": "How do you make a face temporary tattoo file?",
+    "howShort": [
+      "Tell us which tattoo paper you use.",
+      " That decides whether we mirror the sheet, and the rest of the layout follows from it."
     ],
     "specsH2": "What size should face temporary tattoos be?",
     "specsShort": [
@@ -637,6 +654,7 @@
         "unit": "month"
       }
     ],
+    "faqH2": "Face tattoo questions we get most",
     "faq": [
       {
         "q": "Do you mirror the file for tattoo paper?",
@@ -777,6 +795,11 @@
         "Finished files and proofs are waiting by 7 AM Eastern."
       ]
     ],
+    "howH2": "How does white label design work day to day?",
+    "howShort": [
+      "Orders go into one shared folder in your evening.",
+      " A designer works through them overnight and you start the day with checked files."
+    ],
     "specsH2": "Which white label plan fits my shop?",
     "specsShort": [
       "Pick the plan by how many files you send a month.",
@@ -851,6 +874,7 @@
         "unit": "month"
       }
     ],
+    "faqH2": "White label questions from print shops",
     "faq": [
       {
         "q": "What is a white label service?",
@@ -991,6 +1015,11 @@
         "Upload the images in order and update your listing."
       ]
     ],
+    "howH2": "How do you design an Etsy listing photo set?",
+    "howShort": [
+      "Send the listing link or your product photos.",
+      " We agree the image order with you, design the set and send it in Etsy's sizes."
+    ],
     "specsH2": "What size should Etsy listing photos be?",
     "specsShort": [
       "Etsy recommends at least 2000 px on the shortest side.",
@@ -1065,6 +1094,7 @@
         "unit": "listing"
       }
     ],
+    "faqH2": "Etsy listing photo questions",
     "faq": [
       {
         "q": "What size should Etsy listing photos be?",
@@ -1205,6 +1235,11 @@
         "Add the images and alt text to your products and collections."
       ]
     ],
+    "howH2": "How does Shopify product image design work?",
+    "howShort": [
+      "Share your store and a few products you like the look of.",
+      " We set one style, then apply it to every image so your collections match."
+    ],
     "specsH2": "What size should Shopify product images be?",
     "specsShort": [
       "2048 × 2048 px for square product images.",
@@ -1285,6 +1320,7 @@
         "unit": "month"
       }
     ],
+    "faqH2": "Shopify product image questions",
     "faq": [
       {
         "q": "What size should Shopify product images be?",

@@ -3,13 +3,13 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { VisualQuestions } from "@/components/Visuals";
 import { FaqList, JsonLd, KeyFacts, SectionHead } from "@/components/ui";
-import { SITE, breadcrumbLd, faqLd, graph, webPageLd } from "@/lib/site";
+import { SITE, breadcrumbLd, faqLd, graph, webPageLd, OG_BASE } from "@/lib/site";
 
 const PATH = "/contact/";
-const TITLE = "Contact Us";
+const TITLE = "Contact Us by Email or WhatsApp";
 const DESC = "Contact Face Cutout Studio by email or WhatsApp to send photos, ask about pricing or start your 3 free files. We reply within 24 hours.";
 
-export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: PATH }, openGraph: { title: TITLE, description: DESC, url: PATH } };
+export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: PATH }, openGraph: { ...OG_BASE, title: TITLE, description: DESC, url: PATH } };
 
 const crumbs = [
   { name: "Home", href: "/" },

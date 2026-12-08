@@ -8,17 +8,17 @@ import { CutLine, DataTable, FaqList, JsonLd, KeyFacts, Plan, SectionHead } from
 import { HOME, HOME_FAQ, HOME_PLANS, SERVICES } from "@/lib/home";
 import { FAQ_COUNT } from "@/lib/faq";
 import { Rich, prices } from "@/lib/content";
-import { SITE, abs, faqLd, graph } from "@/lib/site";
+import { SITE, abs, faqLd, graph, OG_BASE } from "@/lib/site";
 
 const H = HOME;
 const TITLE = H.seo.title;
 const DESC = H.seo.description;
 
 export const metadata: Metadata = {
-  title: { absolute: `${TITLE} | Face Cutout Studio` },
+  title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: "/" },
-  openGraph: {
+  openGraph: { ...OG_BASE,
     title: TITLE,
     description: H.seo.shareText,
     url: "/",

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { OG_BASE } from "@/lib/site";
 import { LegalPage } from "@/components/LegalPage";
 
 const PATH = "/terms/";
 const TITLE = "Terms of Service";
 const DESC = "Terms for using Face Cutout Studio: free trial, orders, turnaround, revisions, payment, monthly plans, photo rights and ownership of delivered files.";
 
-export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: PATH }, openGraph: { title: TITLE, description: DESC, url: PATH } };
+export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: PATH }, openGraph: { ...OG_BASE, title: TITLE, description: DESC, url: PATH } };
 
 export default function Page() {
   return (

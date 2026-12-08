@@ -108,3 +108,14 @@ export function webPageLd(opts: {
 export function graph(nodes: object[]) {
   return { "@context": "https://schema.org", "@graph": nodes };
 }
+
+/**
+ * Open Graph fields every page shares. Next.js replaces a parent's `openGraph` object instead of merging it,
+ * so each page spreads this in before its own title, description and url.
+ */
+export const OG_BASE = {
+  type: "website" as const,
+  locale: "en_US",
+  siteName: SITE.name,
+  images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: "Face Cutout Studio: face cutout design for Etsy and Shopify sellers" }],
+};

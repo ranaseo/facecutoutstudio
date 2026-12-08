@@ -5,7 +5,7 @@ import { VisualCup } from "@/components/Visuals";
 import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { Toc } from "@/components/Toc";
 import { CutLine, DataTable, FaqList, JsonLd, KeyFacts, SectionHead } from "@/components/ui";
-import { SITE, breadcrumbLd, faqLd, graph, webPageLd } from "@/lib/site";
+import { SITE, breadcrumbLd, faqLd, graph, webPageLd, OG_BASE } from "@/lib/site";
 
 const PATH = "/file-specs/";
 const TITLE = "Face Cutout & Sticker File Specs (2026)";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESC, url: PATH },
+  openGraph: { ...OG_BASE, title: TITLE, description: DESC, url: PATH },
 };
 
 const CRICUT = (
@@ -174,8 +174,8 @@ export default function FileSpecsPage() {
         title="How many faces fit on a sticker sheet?"
         short={
           <>
-            <b>A letter-size sheet holds 6 faces at 2.5&quot;, 12 at 2&quot; or about 40 at 1&quot; confetti size</b>, with a
-            kiss-cut or die-cut path around each one.
+            <b>Smaller faces mean more per sheet.</b> On US letter paper you get about 40 confetti faces at 1&quot;, a dozen
+            at 2&quot; and six at 2.5&quot;.
           </>
         }
         head={["Face size", "Faces per 8.5 × 11\" sheet", "Cut type", "Use"]}
@@ -185,7 +185,7 @@ export default function FileSpecsPage() {
           ['2"', "12", "Kiss-cut", "Party stickers"],
           ['2.5"–3"', "6", "Kiss-cut or die-cut", "Large stickers, cupcake toppers"],
         ]}
-        caption='Layouts keep a 0.125" gap between stickers and a 0.25" margin at the sheet edge.'
+        caption='Counts allow a 0.125" gap between faces and a 0.25" margin, which is what most cutting machines need to register the sheet.'
         more={["/custom-face-sticker-design/", "Sticker & confetti design service"]}
       />
       <Spec
@@ -193,8 +193,8 @@ export default function FileSpecsPage() {
         title="What size should face temporary tattoos be?"
         short={
           <>
-            <b>Face tattoos work best between 1.5 and 3 inches</b>; the file is mirrored for tattoo paper that transfers face
-            down, and kept unmirrored for paper that does not.
+            <b>2 inches is the size most sellers order.</b> Go smaller for kids&apos; cheeks and bigger for arms. Whether
+            the file is mirrored depends on your tattoo paper, not the size.
           </>
         }
         head={["Face size", "Faces per sheet", "Mirrored?", "Note"]}
@@ -203,7 +203,7 @@ export default function FileSpecsPage() {
           ['2"', "12", "Yes, if your paper needs it", "Most popular"],
           ['3"', "6", "Yes, if your paper needs it", "Arms and larger designs"],
         ]}
-        caption="White areas do not print on clear tattoo paper, so faces are given a light skin fill and no white border."
+        caption="Clear tattoo paper has no white ink, which is why tattoo faces skip the white border used on stickers."
         more={["/custom-face-tattoo-design/", "Face tattoo design service"]}
       />
       <Spec
@@ -211,8 +211,8 @@ export default function FileSpecsPage() {
         title="Which file format does each print method need?"
         short={
           <>
-            <b>PNG for DTF, sublimation and Print Then Cut; PDF for print shops; SVG for cut-only machines.</b> We deliver all
-            three for cutouts and the right one for everything else.
+            <b>The printer decides the format.</b> Transfer and sublimation printers want a PNG, commercial print shops want a
+            PDF, and a machine that only cuts needs an SVG path.
           </>
         }
         head={["Print method", "File we deliver", "Color", "Special handling"]}
@@ -222,9 +222,9 @@ export default function FileSpecsPage() {
           ["DTF transfers", "Transparent PNG", "RGB", "Background removed, white underbase ready"],
           ["UV DTF (cups, glass)", "Transparent PNG", "RGB", "Cut contour included"],
           ["Print shop / offset", "PDF", "CMYK on request", "0.125\" bleed, crop marks"],
-          ["Cut-only vinyl", "SVG, DXF on request", "—", "Single closed path"],
+          ["Cut-only vinyl", "SVG, DXF on request", "Not needed", "Single closed path"],
         ]}
-        caption="Tell us your printer and software and we match the file to it."
+        caption="Not on this list? Name your printer and software when you order and we set the file up for it."
         more={["/print-ready-files-for-etsy-sellers/", "Print-ready files service"]}
       />
       <Spec

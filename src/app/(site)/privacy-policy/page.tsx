@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { OG_BASE } from "@/lib/site";
 import { LegalPage } from "@/components/LegalPage";
 
 const PATH = "/privacy-policy/";
 const TITLE = "Privacy Policy";
 const DESC = "How Face Cutout Studio handles customer photos, order details and contact information: used only for your orders, never shared, deleted after delivery.";
 
-export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: PATH }, openGraph: { title: TITLE, description: DESC, url: PATH } };
+export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: PATH }, openGraph: { ...OG_BASE, title: TITLE, description: DESC, url: PATH } };
 
 export default function Page() {
   return (

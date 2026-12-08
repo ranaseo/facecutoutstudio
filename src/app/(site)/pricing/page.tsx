@@ -6,7 +6,7 @@ import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { CutLine, DataTable, FaqList, JsonLd, Plan, SectionHead } from "@/components/ui";
 import { fill, prices } from "@/lib/content";
 import { PRICING } from "@/lib/pricing";
-import { SITE, breadcrumbLd, faqLd, graph, serviceLd, webPageLd } from "@/lib/site";
+import { SITE, breadcrumbLd, faqLd, graph, serviceLd, webPageLd, OG_BASE } from "@/lib/site";
 
 const PATH = "/pricing/";
 const TITLE = "Face Cutout & Print File Design Pricing";
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESC, url: PATH },
+  openGraph: { ...OG_BASE, title: TITLE, description: DESC, url: PATH },
 };
 
 const P = PRICING;

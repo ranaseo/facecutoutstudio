@@ -6,7 +6,7 @@ import { VISUALS } from "./Visuals";
 import { CutLine, DataTable, FaqList, JsonLd, KeyFacts, Plan, SectionHead } from "./ui";
 import { SERVICES, type ServiceSlug } from "@/lib/home";
 import { getService } from "@/lib/services";
-import { SITE, breadcrumbLd, faqLd, graph, serviceLd, webPageLd } from "@/lib/site";
+import { SITE, breadcrumbLd, faqLd, graph, serviceLd, webPageLd, OG_BASE } from "@/lib/site";
 
 export function serviceMetadata(slug: ServiceSlug): Metadata {
   const s = getService(slug);
@@ -15,7 +15,7 @@ export function serviceMetadata(slug: ServiceSlug): Metadata {
     title: s.title,
     description: s.desc,
     alternates: { canonical: path },
-    openGraph: { title: s.title, description: s.desc, url: path },
+    openGraph: { ...OG_BASE, title: s.title, description: s.desc, url: path },
   };
 }
 
@@ -97,10 +97,11 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         <div className="container">
           <SectionHead
             id="how-h"
-            title="How does it work?"
+            title={s.howH2}
             short={
               <>
-                <b>Three steps</b> from your order to a file you can print or upload.
+                <b>{s.howShort[0]}</b>
+                {s.howShort[1]}
               </>
             }
           />
@@ -166,7 +167,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         <div className="container faq-grid">
           <div className="faq-side">
             <span className="eyebrow">FAQ</span>
-            <h2 id="faq-h">Questions sellers ask about this service</h2>
+            <h2 id="faq-h">{s.faqH2}</h2>
             <p className="updated">
               Answers reviewed <time dateTime={SITE.updated}>{SITE.updatedLabel}</time>
             </p>

@@ -6,7 +6,7 @@ import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { CutLine, DataTable, FaqList, JsonLd, SectionHead } from "@/components/ui";
 import { SERVICES } from "@/lib/home";
 import { fill } from "@/lib/content";
-import { SITE, abs, breadcrumbLd, faqLd, graph, webPageLd } from "@/lib/site";
+import { SITE, abs, breadcrumbLd, faqLd, graph, webPageLd, OG_BASE } from "@/lib/site";
 
 const PATH = "/services/";
 const TITLE = "Face Cutout & Print Design Services";
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESC, url: PATH },
+  openGraph: { ...OG_BASE, title: TITLE, description: DESC, url: PATH },
 };
 
 const WHICH: [string, string, string, string][] = [
@@ -33,7 +33,7 @@ const WHICH: [string, string, string, string][] = [
 const FAQ = [
   { q: "Which service do I need?", a: "Choose by what you sell. Face on a stick and big heads need face cutout design. Cups, banners and DTF transfers need print-ready files. Stickers and tattoos have their own sheet services. If you send orders every day, a white label plan covers all of them." },
   { q: "Can I use more than one service?", a: "Yes. Most shops use two or three. Monthly plans include every service, and each file counts toward the same monthly total." },
-  { q: "How fast are files delivered?", a: "Print files, cutouts and sheets are delivered in 12 to 24 hours. Orders sent by 9 PM Eastern are usually ready by 7 AM Eastern. Listing image sets take 2 to 3 business days." },
+  { q: "How fast are files delivered?", a: "Cutouts, print files and sticker or tattoo sheets come back within 12 to 24 hours, so an order you send in the US evening is normally waiting for you the next morning. Etsy and Shopify image sets take longer, 2 to 3 business days, because each set is planned with you first." },
   { q: "Can I try a service before paying?", a: "Yes. Send 3 real customer photos and we return 3 print-ready files free, with no card needed." },
   { q: "Do you design products that are not on this list?", a: "Often, yes. If the product starts from a customer photo or name, such as koozies, cake toppers or photo banners, send one real order and we will tell you what we can deliver." },
 ];
@@ -82,8 +82,8 @@ export default function ServicesPage() {
             title="What services does Face Cutout Studio offer?"
             short={
               <>
-                <b>Seven services</b>, from the face cutout itself to the listing images that sell it. One photo in, every file
-                you need out.
+                <b>Start with the product you sell.</b> Each service below has its own page with specs, prices and the
+                questions sellers ask before ordering.
               </>
             }
           />
@@ -92,8 +92,8 @@ export default function ServicesPage() {
               <span className="tag">Most ordered</span>
               <h3>Face cutout design</h3>
               <p>
-                Face on a stick, big head cutouts and group photo props. Hair cleaned strand by strand, white border added, cut
-                line drawn for your machine.
+                The service most shops start with. One customer photo becomes a big head or face on a stick file, with the
+                background gone, the hair edge kept natural and a cut line around the outside.
               </p>
               <div className="mini">
                 <div>
@@ -103,7 +103,7 @@ export default function ServicesPage() {
                   <strong>12–24h</strong>turnaround
                 </div>
                 <div>
-                  <strong>3 free</strong>to test us
+                  <strong>PNG · PDF · SVG</strong>in every order
                 </div>
               </div>
               <span className="from">{fill("From {face} per cutout")}</span>
