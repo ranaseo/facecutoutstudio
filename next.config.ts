@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+// The production branch's vercel.app addresses. Preview deployment URLs keep working (with noindex) so changes can be checked before they go live.
+const VERCEL_ALIASES = ["facecutoutstudio.vercel.app", "facecutoutstudio-dnj-it.vercel.app", "facecutoutstudio-git-main-dnj-it.vercel.app"];
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -12,6 +15,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Only facecutoutstudio.com should be indexed: send the project's vercel.app addresses there.
+      ...VERCEL_ALIASES.map((value) => ({
+        source: "/:path(.*)",
+        has: [{ type: "host" as const, value }],
+        destination: "https://facecutoutstudio.com/:path",
+        permanent: true,
+      })),
       // Page removed in October 2026; keep the old link working
       { source: "/face-cutout-design-service", destination: "/", permanent: true },
       // Old WordPress paths that should never 404 on the new host
@@ -27,6 +37,12 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Any other vercel.app address (preview and deployment URLs): never index.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/(.*)",
         headers: [
