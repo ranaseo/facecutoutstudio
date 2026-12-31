@@ -1,72 +1,72 @@
 {
   "seo": {
-    "title": "Pet Face Cutouts: Before and After",
-    "description": "Real before and after pet face cutouts: huskies, corgis, curly coats and a tilted cat. See the photo the buyer sent and the cut face we made from it."
+    "title": "Face Cutout Examples: Before and After",
+    "description": "See the photo a customer sent next to the face we cut from it. Long hair, beards, hats, glasses, dogs and cats, with a note on what each one needed."
   },
   "hero": {
     "eyebrow": "Portfolio",
     "h1": [
-      "Pet face cutouts, ",
+      "Face cutout examples, ",
       "before and after"
     ],
-    "answer": "These are real order photos next to the face we cut from them. Most are dogs, because fur, ears and tongues are the hardest edges to get right. The original is always on the left and the finished cutout on the right."
+    "answer": "Every pair here is a real order. The customer's photo is on the left and the finished cutout is on the right, with a short note on what made that photo awkward. Use the buttons to find a photo like the one you have."
   },
   "samples": {
-    "h2": "What did the original photo look like?",
+    "h2": "Which photo looks like yours?",
     "short": [
       "Before on the left, after on the right.",
-      " Under each pair we note what made the photo awkward and what we changed."
+      " Pick a group to see how that kind of photo turns out."
     ]
   },
   "details": {
     "h2": "What changes between the before and the after?",
     "short": [
-      "Four things, on almost every pet order.",
-      " They decide whether a printed face still looks like that one animal."
+      "Four decisions, on almost every order.",
+      " They are why two cutouts of the same photo can look very different."
     ],
     "items": [
       [
-        "The fur line",
-        "Fluff is drawn in to one line a blade or a die can follow. Too tight and the pet looks shaved, too loose and background color shows through."
+        "Where the hair ends",
+        "Short hair follows its real shape. Hair past the shoulders is finished with a straight lower edge, so the piece has a base and no thin ends to tear."
       ],
       [
-        "Ears",
-        "Ears are cut at full size, even when they are thin or folded. They are often how an owner recognizes the pet first."
+        "What stays on the head",
+        "Hats, headbands, glasses and hair clips stay unless you say otherwise. Collars, leashes, hands and other people come out."
+      ],
+      [
+        "Fur and loose strands",
+        "They are drawn in to one line a blade can follow. Too tight and a dog looks shaved, too loose and old background shows through."
       ],
       [
         "Head angle",
-        "A sideways head can be turned upright so the eyes sit level. If the tilt is part of the charm, tell us and we leave it."
-      ],
-      [
-        "Collars, leashes and hands",
-        "Anything that isn't the pet comes out, unless the order asks to keep it, such as a bow tie or a name tag."
+        "A tilted head can be turned upright so the eyes sit level. If the tilt is part of the charm, tell us and we leave it."
       ]
     ]
   },
   "faq": {
-    "h2": "Questions about pet photos",
+    "h2": "Questions these photos answer",
     "items": [
       {
-        "q": "Can you use a photo where the pet is tilting its head?",
-        "a": "Yes. The orange cat and the cattle dog on this page both had tilted heads, and we turned them upright. What we can't fix is a hidden ear or eye, so pick a photo where the whole face shows."
+        "q": "Do you cut long hair at the neck or keep it?",
+        "a": "We keep it by default and finish it straight below the shoulders, as in most of the long hair examples. If you want a head-only shape for a small sticker, write that in the order."
       },
       {
-        "q": "What happens to the whiskers?",
-        "a": "Whiskers inside the face stay. Long ones that reach past the outline are trimmed, because a cutting machine can't follow a line that thin."
+        "q": "Can you take one person out of a couple or group photo?",
+        "a": "Yes, as long as that face isn't covered. Hair that was hidden behind somebody's shoulder gets a new, natural edge."
       },
       {
-        "q": "Can a tongue or an open mouth stay in the cutout?",
-        "a": "Yes, and most owners want it. The tongue becomes part of the cut shape, as on the cattle dog and the shepherd here."
+        "q": "Will an old printed photo work?",
+        "a": "Usually. The baby picture here came from a faded print. Scan it or photograph it flat in daylight, and expect it to look best at sticker size."
       },
       {
-        "q": "Is a photo of the whole dog good enough?",
-        "a": "Often, if the file is the original from the phone. The smiling tan dog here was a full-body shot. If the face is too small for the size you print, we tell you before we start. Our [photo guide](/blog/how-to-prepare-customer-photos-for-face-cutouts/) lists what to ask your buyer for."
+        "q": "What about a pet with its tongue out or its head tilted?",
+        "a": "Both are fine. The tongue becomes part of the cut shape, and a tilted head can be turned upright. A hidden ear or eye is the one thing we can't bring back. Our [photo guide](/blog/how-to-prepare-customer-photos-for-face-cutouts/) lists what to ask your buyer for."
       }
     ]
   },
   "cta": {
     "eyebrow": "Your turn",
-    "h2": "Try it with a pet photo from your own shop.",
+    "h2": "Try it with a photo from your own shop.",
     "text": "Send 3 photos from real orders and get 3 finished files back free, with no card needed.",
     "button": "Get 3 free cutouts →"
   }

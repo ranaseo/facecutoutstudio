@@ -15,7 +15,7 @@ export default function Page() {
       name={TITLE}
       title={TITLE}
       desc={DESC}
-      intro="Face Cutout Studio uses the photos and order details you send only to make your files. We do not sell or share them, we do not post them, and customer photos are deleted after delivery."
+      intro="Face Cutout Studio uses the photos and order details you send only to make your files. We do not sell or share them, we do not post them without written permission, and customer photos are deleted after delivery."
       sections={[
         {
           h: "What we collect",
