@@ -66,6 +66,7 @@ export function Footer() {
             © 2026 Face Cutout Studio · Updated <time dateTime={SITE.updated}>{SITE.updatedLabel}</time>
           </span>
           <span className="foot-links">
+            <Link href="/portfolio/">Portfolio</Link>
             <Link href="/blog/">Blog</Link>
             <Link href="/about/">About</Link>
             <Link href="/portal/">Client login</Link>

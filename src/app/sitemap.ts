@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE, abs } from "@/lib/site";
 import { SERVICES } from "@/lib/home";
 import { getPosts } from "@/lib/blog";
+import { PORTFOLIO_INDEXABLE } from "@/lib/portfolio";
 
 type Entry = { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" };
 
@@ -12,6 +13,7 @@ const PAGES: Entry[] = [
   { path: "/pricing/", priority: 0.8, changeFrequency: "monthly" },
   { path: "/file-specs/", priority: 0.8, changeFrequency: "monthly" },
   { path: "/faq/", priority: 0.8, changeFrequency: "monthly" },
+  ...(PORTFOLIO_INDEXABLE ? [{ path: "/portfolio/", priority: 0.7, changeFrequency: "monthly" } as Entry] : []),
   { path: "/blog/", priority: 0.7, changeFrequency: "weekly" },
   { path: "/about/", priority: 0.5, changeFrequency: "monthly" },
   { path: "/contact/", priority: 0.5, changeFrequency: "monthly" },

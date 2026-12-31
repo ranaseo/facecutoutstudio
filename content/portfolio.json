@@ -1,0 +1,51 @@
+{
+  "seo": {
+    "title": "Portfolio: Face Cutout Before and After",
+    "description": "Before and after samples of face cutouts, sticker sheets and print files made from real customer photos. Drag each slider to compare the edit."
+  },
+  "hero": {
+    "h1": [
+      "Before and after: our ",
+      "face cutout portfolio"
+    ],
+    "answer": "Every sample here starts as an ordinary customer photo and ends as a print-ready file. Drag the slider on each one to see what changed: the background removed, the hair edge cleaned and the face set up for printing and cutting."
+  },
+  "items": [
+    {
+      "title": "Face on a stick from an everyday phone photo",
+      "category": "Face cutout",
+      "problem": "A phone photo taken indoors, with a plant and a grey wall right behind the head and short hair that blends into the background.",
+      "work": "Background removed, hair edge cleaned so it looks natural, face cut out on white and sized for a face on a stick.",
+      "files": "PNG · PDF · SVG",
+      "beforeImage": "/uploads/site/face-cutout-before-customer-photo.jpg",
+      "beforeAlt": "Customer photo before editing: smiling man in a plaid shirt standing in front of a grey wall and a plant",
+      "afterImage": "/uploads/site/face-cutout-after-print-ready.jpg",
+      "afterAlt": "Same photo after editing: the man's head cut out on white with clean hair edges, ready to print as a face on a stick"
+    }
+  ],
+  "hard": {
+    "h2": "Which photos take the most work?",
+    "short": [
+      "Four problems come up in most orders.",
+      " Here is what we do with each before the file goes to print."
+    ],
+    "items": [
+      [
+        "Loose and curly hair",
+        "Hair is cleaned strand by strand instead of being cut off with a hard edge, so the face doesn't look pasted on."
+      ],
+      [
+        "Glasses and glare",
+        "Reflections on lenses are toned down so the eyes stay visible, without changing the shape of the frames."
+      ],
+      [
+        "Busy backgrounds",
+        "Party lights, crowds and patterned walls are removed fully, including the small gaps between hair and shoulders."
+      ],
+      [
+        "Small or blurry photos",
+        "If a photo is too small for the size ordered, we tell you before we design it, so you can ask your buyer for a better one."
+      ]
+    ]
+  }
+}

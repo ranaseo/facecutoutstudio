@@ -7,15 +7,30 @@ import { useState } from "react";
  * Drag-to-compare picture. With `before` and `after` image paths it shows real photos;
  * otherwise the drawn illustration.
  */
-export function BeforeAfter({ before = "", after = "", beforeAlt = "", afterAlt = "" }: { before?: string; after?: string; beforeAlt?: string; afterAlt?: string }) {
+export function BeforeAfter({
+  before = "",
+  after = "",
+  beforeAlt = "",
+  afterAlt = "",
+  priority = true,
+  sizes = "(max-width: 940px) 92vw, 480px",
+}: {
+  before?: string;
+  after?: string;
+  beforeAlt?: string;
+  afterAlt?: string;
+  /** Load the photos eagerly. Leave on for the hero; turn off for sliders further down a page. */
+  priority?: boolean;
+  sizes?: string;
+}) {
   const [pos, setPos] = useState(50);
   const photos = !!(before && after);
   return (
     <div className="ba" style={{ ["--pos" as string]: `${pos}%` }}>
       {photos ? (
         <>
-          <Image src={before} alt={beforeAlt || "Before"} fill priority sizes="(max-width: 940px) 92vw, 480px" style={{ objectFit: "cover" }} />
-          <Image className="after" src={after} alt={afterAlt || "After"} fill priority sizes="(max-width: 940px) 92vw, 480px" style={{ objectFit: "cover" }} />
+          <Image src={before} alt={beforeAlt || "Before"} fill priority={priority} sizes={sizes} style={{ objectFit: "cover" }} />
+          <Image className="after" src={after} alt={afterAlt || "After"} fill priority={priority} sizes={sizes} style={{ objectFit: "cover" }} />
         </>
       ) : (
         <>

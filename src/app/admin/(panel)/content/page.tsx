@@ -15,7 +15,7 @@ export default async function ContentIndex() {
   } catch (e) {
     error = errorMessage(e);
   }
-  const docs = (["home", "prices", "pricing", "faq", "settings"] as const).map((k) => [k, DOCS[k]] as const);
+  const docs = (["home", "portfolio", "prices", "pricing", "faq", "settings"] as const).map((k) => [k, DOCS[k]] as const);
   return (
     <>
       <div className="bk-top">
