@@ -23,6 +23,15 @@ const crumbs = [
 const ld = graph([
   { ...webPageLd({ path: PATH, title: TITLE, description: DESC, about: `${SITE.url}/#org` }), "@type": "AboutPage" },
   breadcrumbLd(crumbs),
+  {
+    "@type": "Person",
+    "@id": `${SITE.url}/about/#sorowar-hossain`,
+    name: "Sorowar Hossain",
+    jobTitle: "Photoshop expert",
+    image: `${SITE.url}/uploads/team/sorowar-hossain-photoshop-expert.jpg`,
+    worksFor: { "@id": `${SITE.url}/#org` },
+    knowsAbout: ["Photoshop editing", "Photo editing", "Face cutouts", "Vector tracing", "Vector line art", "Flat vector illustration", "Raster to vector conversion"],
+  },
 ]);
 
 const VALUES: [string, string][] = [
@@ -76,6 +85,7 @@ export default function AboutPage() {
             title="Face Cutout Studio: key facts"
             facts={[
               ["Founder", SITE.founder],
+              ["Photoshop expert", "Sorowar Hossain"],
               ["Location", "Dhaka, Bangladesh"],
               ["Clients", "Etsy sellers, Shopify stores, print shops"],
               ["Countries served", "United States, Canada, United Kingdom, Australia"],
@@ -110,6 +120,36 @@ export default function AboutPage() {
                 <b>20,000+</b> leads generated
               </li>
             </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="team" aria-labelledby="team-h" style={{ paddingTop: 0 }}>
+        <div className="container author">
+          <FounderPhoto
+            src="/uploads/team/sorowar-hossain-photoshop-expert.jpg"
+            alt="Sorowar Hossain, Photoshop expert at Face Cutout Studio, in a black jacket against a light grey background"
+          />
+          <div className="author-copy">
+            <span className="eyebrow">Team</span>
+            <h2 id="team-h">Who edits the difficult photos?</h2>
+            <p>
+              <strong style={{ color: "var(--ink)" }}>Sorowar Hossain</strong> is a Photoshop expert with more than 10 years of
+              photo editing experience. He takes on the photos that need the most care: face cutouts with loose hair, retouching
+              and clean-ups, and vector work such as tracing, line art, flat colour vectors and raster-to-vector conversion.
+            </p>
+            <ul className="creds">
+              <li>
+                <b>10+</b> years in Photoshop
+              </li>
+              <li>Face cutouts &amp; photo editing</li>
+              <li>Vector tracing &amp; line art</li>
+              <li>Flat colour vectors</li>
+              <li>Raster to vector</li>
+            </ul>
+            <p className="more">
+              <Link href="/contact/">Have a tricky photo? Get in touch →</Link>
+            </p>
           </div>
         </div>
       </section>
