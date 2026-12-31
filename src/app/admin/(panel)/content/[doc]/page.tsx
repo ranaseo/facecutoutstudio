@@ -9,7 +9,7 @@ import { saveDocAction, uploadSiteImage } from "../actions";
 
 export const metadata: Metadata = { title: "Edit content" };
 
-const VIEW: Record<string, string> = { prices: "/pricing/", settings: "/contact/", home: "/", pricing: "/pricing/", faq: "/faq/" };
+const VIEW: Record<string, string> = { prices: "/pricing/", settings: "/contact/", home: "/", pricing: "/pricing/", faq: "/faq/", portfolio: "/portfolio/" };
 const ROOT_KEY: Record<string, string> = { faq: "faqGroups" };
 
 export default async function EditDoc({ params }: { params: Promise<{ doc: string }> }) {

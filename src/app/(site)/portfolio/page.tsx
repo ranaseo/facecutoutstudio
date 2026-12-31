@@ -3,15 +3,15 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { PortfolioGrid } from "@/components/PortfolioGrid";
-import { FreeTrialSection } from "@/components/FreeTrialSection";
-import { CutLine, JsonLd, SectionHead } from "@/components/ui";
-import { PORTFOLIO, PORTFOLIO_ITEMS, PORTFOLIO_INDEXABLE } from "@/lib/portfolio";
-import { SITE, abs, breadcrumbLd, graph, webPageLd, OG_BASE } from "@/lib/site";
+import { PortfolioPair } from "@/components/PortfolioPair";
+import { CutLine, FaqList, JsonLd, SectionHead } from "@/components/ui";
+import { PORTFOLIO as P, PORTFOLIO_ITEMS as ITEMS, PORTFOLIO_INDEXABLE } from "@/lib/portfolio";
+import { SITE, abs, breadcrumbLd, faqLd, graph, webPageLd, OG_BASE } from "@/lib/site";
 
 const PATH = "/portfolio/";
-const P = PORTFOLIO;
 const TITLE = P.seo.title;
 const DESC = P.seo.description;
+const FEATURED = ITEMS.at(0); // the first sample in the admin list leads the page, and closes the grid so it isn't shown twice in a row
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -33,31 +33,27 @@ const ld = graph([
     "@type": "CollectionPage",
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: PORTFOLIO_ITEMS.length,
-      itemListElement: PORTFOLIO_ITEMS.map((item, i) => ({
+      numberOfItems: ITEMS.length,
+      itemListElement: ITEMS.map((item, i) => ({
         "@type": "ListItem",
         position: i + 1,
         item: {
           "@type": "ImageObject",
+          "@id": `${abs(PATH)}#${item.id}`,
           name: item.title,
-          description: `${item.problem} ${item.work}`,
+          description: item.work,
           contentUrl: abs(item.afterImage),
-          thumbnailUrl: abs(item.beforeImage),
           caption: item.afterAlt,
           creator: { "@id": `${SITE.url}/#org` },
         },
       })),
     },
   },
+  ...(P.faq.items.length ? [faqLd(P.faq.items)] : []),
   breadcrumbLd(crumbs),
 ]);
 
-export default function PortfolioPage() {
-  const categories = new Set(PORTFOLIO_ITEMS.map((i) => i.category).filter(Boolean)).size;
-  const chips: [string, string][] = [[String(PORTFOLIO_ITEMS.length), PORTFOLIO_ITEMS.length === 1 ? "sample" : "samples"]];
-  if (categories > 1) chips.push([String(categories), "product types"]);
-  chips.push(["PNG · PDF · SVG", ""]);
-
+export default function PortfolioRoute() {
   return (
     <>
       <JsonLd data={ld} />
@@ -70,60 +66,82 @@ export default function PortfolioPage() {
           </>
         }
         answer={P.hero.answer}
-        primary={{ label: "Get 3 free cutouts →", href: "/#free" }}
-        secondary={{ label: "See services", href: "/services/" }}
-        chips={chips}
-        visual={<BeforeAfter />}
+        primary={{ label: P.cta.button, href: "/#free" }}
+        secondary={{ label: "See the samples", href: "#samples" }}
+        visual={FEATURED ? <PortfolioPair item={FEATURED} sizes="(max-width: 940px) 46vw, 280px" preload /> : <BeforeAfter />}
       />
 
-      <section id="samples" aria-labelledby="samples-h">
+      <section id="samples" aria-labelledby="samples-h" style={{ paddingTop: 0 }}>
         <div className="container">
           <SectionHead
             id="samples-h"
-            eyebrow="Samples"
-            title="What does the finished file look like?"
+            title={P.samples.h2}
             short={
               <>
-                <b>Drag each slider</b> to compare the customer&apos;s photo with the file we delivered.
+                <b>{P.samples.short[0]}</b>
+                {P.samples.short[1]}
               </>
             }
           />
-          <PortfolioGrid items={PORTFOLIO_ITEMS} />
+          <PortfolioGrid items={[...ITEMS.slice(1), ...ITEMS.slice(0, 1)]} />
         </div>
       </section>
 
       <CutLine />
 
-      <section id="hard-photos" aria-labelledby="hard-h">
+      <section id="details" aria-labelledby="details-h">
         <div className="container">
           <SectionHead
-            id="hard-h"
-            title={P.hard.h2}
+            id="details-h"
+            title={P.details.h2}
             short={
               <>
-                <b>{P.hard.short[0]}</b>
-                {P.hard.short[1]}
+                <b>{P.details.short[0]}</b>
+                {P.details.short[1]}
               </>
             }
           />
-          <div className="pf-hard">
-            {P.hard.items.map(([h, p], i) => (
-              <div className="pf-hard-item" key={h}>
-                <span className="pf-num" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3>{h}</h3>
-                <p>{p}</p>
+          <dl className="pf-details">
+            {P.details.items.map(([h, p]) => (
+              <div key={h}>
+                <dt>{h}</dt>
+                <dd>{p}</dd>
               </div>
             ))}
-          </div>
-          <p className="more" style={{ marginTop: 28 }}>
-            <Link href="/blog/how-to-prepare-customer-photos-for-face-cutouts/">What photo to ask your buyer for →</Link>
-          </p>
+          </dl>
         </div>
       </section>
 
-      <FreeTrialSection />
+      {P.faq.items.length > 0 && (
+        <section id="faq" aria-labelledby="faq-h" style={{ paddingTop: 0 }}>
+          <div className="container faq-grid">
+            <div className="faq-side">
+              <h2 id="faq-h">{P.faq.h2}</h2>
+            </div>
+            <FaqList items={P.faq.items} />
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="pf-cta-h" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="pf-cta">
+            <div>
+              <span className="eyebrow">{P.cta.eyebrow}</span>
+              <h2 id="pf-cta-h">{P.cta.h2}</h2>
+              <p>{P.cta.text}</p>
+            </div>
+            <div className="pf-cta-act">
+              <Link className="btn btn-primary" href="/#free">
+                {P.cta.button}
+              </Link>
+              <Link className="pf-cta-link" href="/pricing/">
+                See pricing
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

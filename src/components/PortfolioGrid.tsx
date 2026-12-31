@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { BeforeAfter } from "./BeforeAfter";
-import type { PortfolioItem } from "@/lib/portfolio";
+import { PortfolioPair } from "./PortfolioPair";
+import type { PortfolioItem } from "@/lib/portfolio-item";
 
-/** Filterable grid of before/after samples, ending with a free-trial card. */
+/** Before/after samples with a filter by category. */
 export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
   const categories = Array.from(new Set(items.map((i) => i.category).filter(Boolean)));
   const [active, setActive] = useState("All");
@@ -14,7 +13,7 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
   return (
     <>
       {categories.length > 1 && (
-        <div className="pf-filters" role="group" aria-label="Filter samples by product">
+        <div className="pf-filters" role="group" aria-label="Filter samples">
           {["All", ...categories].map((c) => (
             <button key={c} type="button" aria-pressed={active === c} onClick={() => setActive(c)}>
               {c}
@@ -24,48 +23,21 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
         </div>
       )}
       <ul className="pf-grid">
-        {shown.map((item, i) => (
-          <li className="pf-card" key={item.title + i}>
-            <BeforeAfter
-              before={item.beforeImage}
-              after={item.afterImage}
-              beforeAlt={item.beforeAlt}
-              afterAlt={item.afterAlt}
-              priority={i === 0}
-              sizes="(max-width: 860px) 92vw, 560px"
-            />
+        {shown.map((item) => (
+          <li className="pf-card" key={item.id} id={item.id}>
+            <PortfolioPair item={item} sizes="(max-width: 860px) 46vw, 280px" />
             <div className="pf-body">
-              {item.category && <span className="pf-cat">{item.category}</span>}
               <h3>{item.title}</h3>
-              <dl>
-                <div>
-                  <dt>The photo</dt>
-                  <dd>{item.problem}</dd>
-                </div>
-                <div>
-                  <dt>What we did</dt>
-                  <dd>{item.work}</dd>
-                </div>
-              </dl>
-              {item.files && (
-                <p className="pf-files">
-                  <b>Delivered as</b> {item.files}
-                </p>
-              )}
+              <p>
+                <b>Before:</b> {item.photo}
+              </p>
+              <p>
+                <b>After:</b> {item.work}
+              </p>
+              {item.product && <span className="pf-tag">Made for {item.product.toLowerCase()}</span>}
             </div>
           </li>
         ))}
-        <li className="pf-card pf-cta">
-          <span className="eyebrow">Your turn</span>
-          <h3>See your own customer photo cut out.</h3>
-          <p>Send 3 photos from real orders. You get the finished files back within 24 hours, free, with no card needed.</p>
-          <Link className="btn btn-primary" href="/#free">
-            Get 3 free cutouts →
-          </Link>
-          <Link className="pf-cta-link" href="/pricing/">
-            or see pricing
-          </Link>
-        </li>
       </ul>
     </>
   );

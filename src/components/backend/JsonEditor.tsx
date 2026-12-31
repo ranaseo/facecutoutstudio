@@ -127,10 +127,6 @@ const LABELS: Record<string, string> = {
   email: "Contact email",
   whatsapp: "WhatsApp number (digits only, with country code, e.g. 8801917112171)",
   founder: "Founder name",
-  problem: "The photo (what was wrong with it)",
-  work: "What we did",
-  files: "Delivered as (formats)",
-  category: "Product type (used for the filter)",
   updated: "“Last updated” date shown on pages (YYYY-MM-DD)",
   homeFaqRoot: "Homepage",
 };

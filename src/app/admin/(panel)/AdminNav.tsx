@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 const GROUPS: { title: string; links: [string, string][] }[] = [
   { title: "Work", links: [["/admin/", "Dashboard"], ["/admin/leads/", "Free trial leads"], ["/admin/orders/", "Orders"], ["/admin/clients/", "Clients"]] },
-  { title: "Website", links: [["/admin/blog/", "Blog"], ["/admin/content/", "Pages & prices"]] },
+  { title: "Website", links: [["/admin/portfolio/", "Portfolio"], ["/admin/blog/", "Blog"], ["/admin/content/", "Pages & prices"]] },
 ];
 
 export function AdminNav({ plain }: { plain?: boolean }) {

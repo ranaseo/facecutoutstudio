@@ -1,51 +1,73 @@
 {
   "seo": {
-    "title": "Portfolio: Face Cutout Before and After",
-    "description": "Before and after samples of face cutouts, sticker sheets and print files made from real customer photos. Drag each slider to compare the edit."
+    "title": "Pet Face Cutouts: Before and After",
+    "description": "Real before and after pet face cutouts: huskies, corgis, curly coats and a tilted cat. See the photo the buyer sent and the cut face we made from it."
   },
   "hero": {
+    "eyebrow": "Portfolio",
     "h1": [
-      "Before and after: our ",
-      "face cutout portfolio"
+      "Pet face cutouts, ",
+      "before and after"
     ],
-    "answer": "Every sample here starts as an ordinary customer photo and ends as a print-ready file. Drag the slider on each one to see what changed: the background removed, the hair edge cleaned and the face set up for printing and cutting."
+    "answer": "These are real order photos next to the face we cut from them. Most are dogs, because fur, ears and tongues are the hardest edges to get right. The original is always on the left and the finished cutout on the right."
   },
-  "items": [
-    {
-      "title": "Face on a stick from an everyday phone photo",
-      "category": "Face cutout",
-      "problem": "A phone photo taken indoors, with a plant and a grey wall right behind the head and short hair that blends into the background.",
-      "work": "Background removed, hair edge cleaned so it looks natural, face cut out on white and sized for a face on a stick.",
-      "files": "PNG · PDF · SVG",
-      "beforeImage": "/uploads/site/face-cutout-before-customer-photo.jpg",
-      "beforeAlt": "Customer photo before editing: smiling man in a plaid shirt standing in front of a grey wall and a plant",
-      "afterImage": "/uploads/site/face-cutout-after-print-ready.jpg",
-      "afterAlt": "Same photo after editing: the man's head cut out on white with clean hair edges, ready to print as a face on a stick"
-    }
-  ],
-  "hard": {
-    "h2": "Which photos take the most work?",
+  "samples": {
+    "h2": "What did the original photo look like?",
     "short": [
-      "Four problems come up in most orders.",
-      " Here is what we do with each before the file goes to print."
+      "Before on the left, after on the right.",
+      " Under each pair we note what made the photo awkward and what we changed."
+    ]
+  },
+  "details": {
+    "h2": "What changes between the before and the after?",
+    "short": [
+      "Four things, on almost every pet order.",
+      " They decide whether a printed face still looks like that one animal."
     ],
     "items": [
       [
-        "Loose and curly hair",
-        "Hair is cleaned strand by strand instead of being cut off with a hard edge, so the face doesn't look pasted on."
+        "The fur line",
+        "Fluff is drawn in to one line a blade or a die can follow. Too tight and the pet looks shaved, too loose and background color shows through."
       ],
       [
-        "Glasses and glare",
-        "Reflections on lenses are toned down so the eyes stay visible, without changing the shape of the frames."
+        "Ears",
+        "Ears are cut at full size, even when they are thin or folded. They are often how an owner recognizes the pet first."
       ],
       [
-        "Busy backgrounds",
-        "Party lights, crowds and patterned walls are removed fully, including the small gaps between hair and shoulders."
+        "Head angle",
+        "A sideways head can be turned upright so the eyes sit level. If the tilt is part of the charm, tell us and we leave it."
       ],
       [
-        "Small or blurry photos",
-        "If a photo is too small for the size ordered, we tell you before we design it, so you can ask your buyer for a better one."
+        "Collars, leashes and hands",
+        "Anything that isn't the pet comes out, unless the order asks to keep it, such as a bow tie or a name tag."
       ]
     ]
+  },
+  "faq": {
+    "h2": "Questions about pet photos",
+    "items": [
+      {
+        "q": "Can you use a photo where the pet is tilting its head?",
+        "a": "Yes. The orange cat and the cattle dog on this page both had tilted heads, and we turned them upright. What we can't fix is a hidden ear or eye, so pick a photo where the whole face shows."
+      },
+      {
+        "q": "What happens to the whiskers?",
+        "a": "Whiskers inside the face stay. Long ones that reach past the outline are trimmed, because a cutting machine can't follow a line that thin."
+      },
+      {
+        "q": "Can a tongue or an open mouth stay in the cutout?",
+        "a": "Yes, and most owners want it. The tongue becomes part of the cut shape, as on the cattle dog and the shepherd here."
+      },
+      {
+        "q": "Is a photo of the whole dog good enough?",
+        "a": "Often, if the file is the original from the phone. The smiling tan dog here was a full-body shot. If the face is too small for the size you print, we tell you before we start. Our [photo guide](/blog/how-to-prepare-customer-photos-for-face-cutouts/) lists what to ask your buyer for."
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Your turn",
+    "h2": "Try it with a pet photo from your own shop.",
+    "text": "Send 3 photos from real orders and get 3 finished files back free, with no card needed.",
+    "button": "Get 3 free cutouts →"
   }
 }

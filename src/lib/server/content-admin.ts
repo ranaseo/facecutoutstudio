@@ -7,7 +7,7 @@ export const DOCS = {
   services: { path: "content/services.json", title: "Service pages", about: "All text, specs, plans and FAQs on the six service pages." },
   pricing: { path: "content/pricing.json", title: "Pricing page", about: "Plans, the price table, what's included and the pricing FAQ." },
   faq: { path: "content/faq.json", title: "FAQ page", about: "All questions on the FAQ page, grouped by topic." },
-  portfolio: { path: "content/portfolio.json", title: "Portfolio", about: "Before/after samples on the portfolio page. Add an item, upload both photos, and it appears on the page. The page joins Google search once it has 4 samples." },
+  portfolio: { path: "content/portfolio.json", title: "Portfolio page text", about: "Headings, intro, FAQ and SEO text on the portfolio page. Add and edit the before/after samples under Portfolio in the menu." },
   home: { path: "content/home.json", title: "Homepage", about: "Every text block on the homepage, section by section: hero, services, steps, specs, photo guide, turnaround, pricing, founder and FAQ." },
 } as const;
 

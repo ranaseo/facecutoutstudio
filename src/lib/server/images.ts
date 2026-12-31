@@ -4,7 +4,7 @@ import { writeRepoFile } from "./repo";
 const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
 /** Commit an image to public/uploads/<folder>/ and return its public path. */
-export async function saveRepoImage(folder: "site" | "blog", baseName: string, file: File): Promise<string> {
+export async function saveRepoImage(folder: "site" | "blog" | "portfolio", baseName: string, file: File): Promise<string> {
   const ext = EXT[file.type];
   if (!ext) throw new ImageError("Image must be a JPG, PNG or WebP file.");
   if (file.size > 3 * 1024 * 1024) throw new ImageError("Image must be under 3 MB.");

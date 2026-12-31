@@ -98,7 +98,7 @@ export default function AboutPage() {
             <p>
               <strong style={{ color: "var(--ink)" }}>{SITE.founder}</strong> is the founder and lead designer. He is a Photoshop
               expert with more than 10 years of photo editing experience, and he takes on the photos that need the most care: face
-              cutouts with loose hair, retouching and clean-ups, and vector work such as tracing, line art, flat colour vectors and
+              cutouts with loose hair, retouching and clean-ups, and vector work such as tracing, line art, flat color vectors and
               raster-to-vector conversion.
             </p>
             <ul className="creds">
@@ -107,7 +107,7 @@ export default function AboutPage() {
               </li>
               <li>Face cutouts &amp; photo editing</li>
               <li>Vector tracing &amp; line art</li>
-              <li>Flat colour vectors</li>
+              <li>Flat color vectors</li>
               <li>Raster to vector</li>
             </ul>
             <p className="more">
