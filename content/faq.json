@@ -95,7 +95,7 @@
     "items": [
       {
         "q": "Which file formats do I get?",
-        "a": "Face cutouts come as a 300 DPI transparent PNG, a PDF with the cut line and an SVG cut path. Tattoo files are mirrored when your paper needs it. Listing images come as JPG or PNG at the size each platform recommends."
+        "a": "Face cutouts come as a 300 DPI transparent PNG, a PDF with the cut line and an SVG cut path. Tattoo files are mirrored when your paper needs it ([why tattoo paper prints backward](/blog/mirror-temporary-tattoo-paper/)). Listing images come as JPG or PNG at the size each platform recommends."
       },
       {
         "q": "Which cutting machines do the files work with?",

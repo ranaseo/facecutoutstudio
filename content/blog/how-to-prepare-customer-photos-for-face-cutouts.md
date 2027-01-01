@@ -2,7 +2,7 @@
 title: "How to Get Print-Ready Customer Photos for Face Cutouts"
 description: "What to ask customers for so face cutouts, stickers and tattoos print sharp: original files, light, angle, size, and a message you can copy into your listing."
 date: "2026-12-07"
-updated: "2026-12-07"
+updated: "2027-01-01"
 cover: ""
 coverAlt: ""
 draft: false
@@ -18,6 +18,7 @@ Ask for photos where:
 
 - The person faces the camera, or is turned only slightly.
 - Light falls evenly on the face, without strong shadows or a bright window behind them.
+- The photo isn't a mirrored selfie. Check that any letters read the right way, which matters most for [temporary tattoos](/blog/mirror-temporary-tattoo-paper/).
 - Nothing covers the face: no sunglasses, hands, hair across the eyes or other people overlapping.
 - The face is in focus. Zoom in on the eyes; if they are soft, the print will be soft.
 
@@ -38,7 +39,9 @@ Print files are made at 300 DPI at the final size, so the pixels needed grow wit
 | Face on a stick | 8–12 in | 2,400–3,600 px |
 | Big head cutout | 18–24 in | 5,400–7,200 px |
 
-A face that fills most of an original phone photo covers the small products easily. For face on a stick and big heads, the photo is usually cleaned and upscaled, which works well when the original is sharp and fails when it is a compressed screenshot. If a photo is too small for the size ordered, a good designer tells you before starting, so you can ask the customer for a better one.
+A face that fills most of an original phone photo covers the small products easily. For face on a stick and big heads, the photo is usually cleaned and upscaled, which works well when the original is sharp and fails when it is a compressed screenshot. Not sure which height a buyer needs? Our [size guide for big heads](/blog/big-head-cutout-size/) matches it to the venue.
+
+If a photo is too small for the size ordered, a good designer tells you before starting, so you can ask the customer for a better one.
 
 ## A message you can copy into your listing
 

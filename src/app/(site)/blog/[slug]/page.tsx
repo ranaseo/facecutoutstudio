@@ -81,7 +81,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           </p>
           {p.cover && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className="post-cover" src={p.cover} alt={p.coverAlt} />
+            <img className="post-cover" src={p.cover} alt={p.coverAlt} width={1600} height={900} fetchPriority="high" />
           )}
           <div className="post-body" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.body) }} />
         </div>

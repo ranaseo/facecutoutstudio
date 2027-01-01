@@ -168,6 +168,7 @@ export default function FileSpecsPage() {
           ["Big head cutout, XL", '24"', "about 7200 px tall", "Corrugated plastic"],
         ]}
         caption='Head height is measured from chin to top of hair; the 0.25" white border is added outside it.'
+        more={["/blog/big-head-cutout-size/", "How to choose a height for your event"]}
       />
       <Spec
         id="stickers"
